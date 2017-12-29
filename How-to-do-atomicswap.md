@@ -32,12 +32,44 @@ Current Scorum implementation of AT allows to go in the same blockchains. In thi
 two transferring: from **I1_b1** to **P1_b1** and from **P2_b1** to **I2_b1**.
 Scorum implementation provides following API for AT:
 
-atomicswap_initiate
-atomicswap_participate
-atomicswap_auditcontract
-atomicswap_redeem
-atomicswap_extractsecret
-atomicswap_refund
-get_atomicswap_contracts
+```cpp
+    atomicswap_initiate_result_api_obj atomicswap_initiate(const std::string& initiator,
+                                                           const std::string& participant,
+                                                           const asset& amount,
+                                                           const std::string& secret,
+                                                           const std::string& metadata,
+                                                           const bool broadcast);
+```
+```cpp
+    annotated_signed_transaction atomicswap_participate(const std::string& participant,
+                                                        const std::string& initiator,
+                                                        const asset& amount,
+                                                        const std::string& secret_hash,
+                                                        const std::string& metadata,
+                                                        const bool broadcast);
+```
+```cpp
+    atomicswap_contract_info_api_obj
+    atomicswap_auditcontract(const std::string& from, const std::string& to, const std::string& secret_hash);
+```
+```cpp
+    annotated_signed_transaction
+    atomicswap_redeem(const std::string& from, const std::string& to, const std::string& secret, const bool broadcast);
+```
+```cpp
+    std::string
+    atomicswap_extractsecret(const std::string& from, const std::string& to, const std::string& secret_hash);
+```
+```cpp
+    annotated_signed_transaction atomicswap_refund(const std::string& participant,
+                                                   const std::string& initiator,
+                                                   const std::string& secret_hash,
+                                                   const bool broadcast);
+```
+```cpp
+    std::vector<atomicswap_contract_api_obj> get_atomicswap_contracts(const std::string& owner);
+```
+
+*//TODO*
 
 
