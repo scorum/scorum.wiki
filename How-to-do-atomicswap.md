@@ -1,6 +1,6 @@
 ## Overview
 
-'Atomic Swap' (AT) is protocol for transferring between different blockchains.
+'Atomic Swap' (AT) is a protocol for performing secure cryptocurrency transfers between different blockchains.
 Actors for AT are: **initiator** (**I**) and **participant** (**P**)
 Environment are: **blockchain #1** (**B1**) and **blockchain #2** (**B2**)
 
