@@ -12,14 +12,14 @@ To start AT, **I** create contract (**C_I**) in **B1** that obligates **I** to t
 Contacts **C_I**, **C_P** contain info about deal details. In AT both participants **I** and **P** have abilities 
 to see contract of each other.
 
-The contracts may be redeemed due to a secret and secret hash. At the beginning, **I** redeems **C_P** with his private secret (**P** knows only secret hash before this moment). After that, **P** knows the secret and can redeem **C_I** and finish AT.
+The contracts may be redeemed due to the secret and secret hash. At the beginning, **I** redeems **C_P** with his private secret (**P** knows only secret hash before this moment). After that, **P** knows the secret and can redeem **C_I** and finish AT.
 
 As a result, **P** gets tokens from **I** in **B1**. But for that **I** gets tokens from **P** in **B2**.
 
-## About secret and his hash
+## More about secret and his hash
 
 Initially only **I** knows secret string. **I** uses this string to create (**C_I**).
-After that **I** must give secret hash (not secret!) **P**. And **P** uses secret hash to 
+After that, **I** must give secret hash (not secret!) **P**. And **P** uses secret hash to 
 create **C_P**. AT implementations in **B1** and **B2** must use same hash algorithm.
 
 To declassify secret for **P**, **I** redeem contract (**C_P**), in fact, transfer tokens from  **P_b2** to **I_b2**. To get the money **I** is forced to declassify secret for **P**.
