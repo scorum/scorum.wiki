@@ -22,7 +22,7 @@ Initially only **I** knows secret string. **I** uses this string to create (**C_
 After that, **I** must give hash of the secret (not secret!) **P**. And **P** uses hash of the secret to 
 create **C_P**. AT implementations in **B1** and **B2** must use same hash algorithm.
 
-To declassify secret for **P**, **I** redeem contract (**C_P**), in fact, transfer tokens from  **P_b2** to **I_b2**. To get the money **I** is forced to declassify secret for **P**.
+To declassify secret for **P**, **I** redeem contract (**C_P**), in fact, transfer tokens from  **P_b2** to **I_b2**. To get the tokens, **I** have to unveil secret for **P**.
 With secret **P** has got ability to redeem contract (**C_I**), in fact, transfer tokens from  **I_b1** to **P_b1**.
 
 ## API
