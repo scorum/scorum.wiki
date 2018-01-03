@@ -16,7 +16,7 @@ The contracts may be redeemed due to the secret and secret hash. At the beginnin
 
 As a result, **P** gets tokens from **I** in **B1**. But for that **I** gets tokens from **P** in **B2**.
 
-## More about secret and his hash
+## More about secret and its hash
 
 Initially only **I** knows secret string. **I** uses this string to create (**C_I**).
 After that, **I** must give secret hash (not secret!) **P**. And **P** uses secret hash to 
