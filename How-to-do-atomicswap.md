@@ -96,7 +96,7 @@ She obtains RIPEMD160 hash of the secret "f8640b49daaca7d90f1ad1dfc37e3d75292eb4
 Alice can pass the hash through the social network or e-mail.
 
 API allows to obtain the hash without any external actions from Alice. Look at the view
-after _atomicswap_initiate_ evoking, if Alice left secret parameter empty (API has generated the secret string):
+after _atomicswap_initiate_ evoking, if Alice left 'secret' parameter empty (API has generated the secret string):
 ```
 ------------------------------------------------------------------------------------------
 From:                                                   1Cdid9KFAaatwczBwBttQcwXYCpvK8h7FK
