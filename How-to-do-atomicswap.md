@@ -7,15 +7,14 @@ Environment are: **blockchain #1** (**B1**) and **blockchain #2** (**B2**)
 **I** requires two address, one in **B1** (**I_b1**) and one in **B2** (**I_b2**).
 **P** requires two address to. There are **P_b1**, **P_b2**.
 
-To start AT **I** create contract (**C_I**) in **B1** that obligate **I** to transfer tokens from address
- **I_b1** to address **P_b1**. In turn to start AT in **B2**, **P** create contract (**C_P**) in **B2** that obligate **P** to transfer tokens from address **P_b2** to address **I_b2**.
-Contacts **C_I**, **C_P** contain info about planing deals. In AT both participants **I** and **P** have abilities 
+To start AT, **I** create contract (**C_I**) in **B1** that obligates **I** to transfer tokens from address
+ **I_b1** to address **P_b1**. In turn, to start AT in **B2**, **P** create contract (**C_P**) in **B2** that obligates **P** to transfer tokens from address **P_b2** to address **I_b2**.
+Contacts **C_I**, **C_P** contain info about deal details. In AT both participants **I** and **P** have abilities 
 to see contract of each other.
 
-After that, **I** can redeem **C_P** with his private secret. **P** known only secret hash before this moment.
-This operation allows  **P** to redeem **C_I** and finish AT.
+The contracts may be redeemed due to a secret and secret hash. At the beginning, **I** redeems **C_P** with his private secret (**P** knows only secret hash before this moment). After that, **P** knows the secret and can redeem **C_I** and finish AT.
 
-As a result, **I** gets tokens from **P** in **B2**. But for that **P** gets tokens from **I** in **B1**.
+As a result, **P** gets tokens from **I** in **B1**. But for that **I** gets tokens from **P** in **B2**.
 
 ## About secret and his hash
 
