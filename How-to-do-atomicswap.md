@@ -93,7 +93,7 @@ metadata =
 "{"owner": "Alice", "title": "Exchange operation", "from": "15 LTC", "to": "10 SCR"}"
 ```
 She obtains RIPEMD160 hash of the secret "f8640b49daaca7d90f1ad1dfc37e3d75292eb4da" and share it for Bob.
-Alice can pass the hash through the social network or e-mail.
+Alice can pass the hash through any communication channel (email/messenger).
 
 API allows to obtain the hash without any external actions from Alice. Look at the view
 after _atomicswap_initiate_ evoking, if Alice left 'secret' parameter empty (API has generated the secret string):
