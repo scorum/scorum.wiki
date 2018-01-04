@@ -73,6 +73,11 @@ Scorum implementation provides following wallet API for AT:
 ```cpp
     std::vector<atomicswap_contract_api_obj> get_atomicswap_contracts(const std::string& owner);
 ```
+### Review AT case initiated in Litecoin and participated in Scorum
+
+In this case **B1** is Litecoin, **B2** is Scorum.
+
+//TODO
 
 ## How to test
 
