@@ -34,16 +34,15 @@ Scorum implementation provides following wallet API for AT:
     atomicswap_initiate_result_api_obj atomicswap_initiate(const std::string& initiator,
                                                            const std::string& participant,
                                                            const asset& amount,
-                                                           const std::string& secret,
                                                            const std::string& metadata,
                                                            const bool broadcast);
 ```
 - **C_P** creation
 ```cpp
-    annotated_signed_transaction atomicswap_participate(const std::string& participant,
+    annotated_signed_transaction atomicswap_participate(const std::string& secret_hash,
+                                                        const std::string& participant,
                                                         const std::string& initiator,
                                                         const asset& amount,
-                                                        const std::string& secret_hash,
                                                         const std::string& metadata,
                                                         const bool broadcast);
 ```
