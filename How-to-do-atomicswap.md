@@ -81,15 +81,16 @@ There are Scorum 1 (**B1**) and Scorum 2 (**B2**) blockchain in following test.
 Let Andrew want to exchange 0.015 SCR in **B1** to 0.010 SCR in **B2**. He asks Bob to help him, but Andrew does not trust him very much.
 Andrew has two address: "andrew" (in **B1**), "andrew2" (in **B2**).
 Bob has two address: "bob" (in **B1**), "bob2" (in **B2**).
-Andrew wants and became initiator (**I**).
-Andrew (**I**) owns 0.020 SCR on "andrew" (**I_b1**) and 0.000 SCR on "andrew2" (**I_b2**). 
+Andrew wants to exchange and he became initiator (**I**).
+
+At the beginning, Andrew (**I**) owns 0.020 SCR on "andrew" (**I_b1**) and 0.000 SCR on "andrew2" (**I_b2**). 
 Bob (**P**) owns 0.010 SCR on "bob2" (**P_b2**) and 0.001 SCR on "bob" (**P_b1**).
 Bob have to known Andrew addresses: **I_b1**, **I_b2**. As well as Andrew have to known Bob addresses: **P_b1**, **P_b2**.
 
 AT consists of two transfers. There are 0.015 SCR in **B1** from **I_b1** to **P_b1** and
 transfer 0.010 SCR in **B2** from **P_b2** to **I_b2**.
 
-At the beginning, Andrew enters to **B1** private wallet and calls _atomicswap_initiate_ with parameters: 
+To start, Andrew enters to **B1** private wallet and calls _atomicswap_initiate_ with parameters: 
 ```
 initiator = "andrew",
 participant = "bob"
