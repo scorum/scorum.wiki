@@ -73,7 +73,8 @@ Scorum implementation provides following wallet API for AT:
     std::vector<atomicswap_contract_api_obj> get_atomicswap_contracts(const std::string& owner);
 ```
 
-## How to test on Scorum blockchains only
+## How to test
+### Scorum blockchains only
 
 There are Scorum 1 (**B1**) and Scorum 2 (**B2**) blockchain in following test. 
 **In this case blockchains have the same API for AT.**
@@ -97,8 +98,11 @@ participant = "bob"
 amount = "0.015 SCR"
 metadata = "Some additional Andrew data..." 
 ```
-This operation create hexadecimal secret string and RIPEMD160 hash of the secret (e.g. 
-"3e0b064c97247732a3b345ce7b2a835d928623cb2871c26db4c2539a38e61a16", "29c36b8dd380e0426bdc1d834e74a630bfd5d111").
+This operation create hexadecimal secret string and RIPEMD160 hash of the secret. E.g.: 
+```
+"3e0b064c97247732a3b345ce7b2a835d928623cb2871c26db4c2539a38e61a16"
+"29c36b8dd380e0426bdc1d834e74a630bfd5d111"
+```
 Andrew can pass the hash string (not the secret!) through any communication channel (email/messenger)
 to Bob. At last, this operation create contract that lives in **B1** 48 hours (or shorter, until AT final) and Andrew can't refund it all this time.
 
@@ -156,12 +160,12 @@ This operation transfer 15 SCR in **B1** from **I_b1** to **P_b1**.
 Now Andrew (**I**) owns 0.005 SCR on "andrew" (**I_b1**) and 0.010 SCR on "andrew2" (**I_b2**). 
 Bob (**P**) owns 0.000 SCR on "bob2" (**P_b2**) and 0.016 SCR on "bob" (**P_b1**).
 
-## How to test on single Scorum blockchain
+### Single Scorum blockchain
 
 Current Scorum implementation of AT allows to go in the same blockchains. In this case it is look like 
 two transferring: from **I1_b1** to **P1_b1** and from **P2_b1** to **I2_b1** (in this case **I** and **P** must have two address (instead of one) in the same blockchain).
 
-### How to test swap between Scorum and Litecoin
+### Swap between Scorum and Litecoin
 
 In this case **B1** is Litecoin, **B2** is Scorum blockchain.
 For Litecoin let's use [decred](https://github.com/decred/atomicswap/) implementation of AT.
@@ -179,11 +183,18 @@ Andrew enters to **B1** private wallet and calls _ltcatomicswap initiate_ with p
 participant address = "n4BXzQdV3VpSM6bNhFc6vfS6PQuekU9is7"
 amount = "0.2"
 ```
-This operation create hexadecimal secret string and RIPEMD160 hash of the secret (e.g. 
-"3e0b064c97247732a3b345ce7b2a835d928623cb2871c26db4c2539a38e61a16", "29c36b8dd380e0426bdc1d834e74a630bfd5d111").
+This operation create hexadecimal secret string and RIPEMD160 hash of the secret. E.g.: 
+```
+"3e0b064c97247732a3b345ce7b2a835d928623cb2871c26db4c2539a38e61a16"
+"29c36b8dd380e0426bdc1d834e74a630bfd5d111"
+```
 Andrew can pass the hash string (not the secret!) through any communication channel (email/messenger)
-to Bob. This operation also return contract and contract transaction hexadecimal string that are used for next AT operations (e.g. 
-"63a61429c36b8dd380e0426bdc1d834e74a630bfd5d1118876a914ebcf822c4a2cdb5f6a6b9c4a59b74d66461da5816704d728bd59b17576a91406fb26221375b1cbe2c17c14f1bc2510b9f8f8ff6888ac", "010000000267864c7145e43c84d13b514518cfdc7ca5cf2b04764ed2672caa9c8f6338a3e3010000006b483045022100901602e523f25e9659951d186eec7e8b9df9d194e8013fb6d7a05e4eafdbb61602207b66e0179a42c54d4fcfca2b1ccd89d56253cc83724593187713f6befb37866201210288ef714849ce7735b64ed886d056b80d0a384ca299090f684820d31e7682825afeffffff3ac58ce49bcef3d047ea80281659a78cd7ef8537ca2bfce336abdce41450d2d7000000006b483045022100bd1246fc18d26a9cc85c14fb60655da2f2e845af906504b8ba3acbb1b0ebf08202201ec2cd5a0c94e9e6b971ec3198be0ff57e91115342cd98ccece98d8b18294d86012103406e35c37b3b85481db7b7f7807315720dd6486c25e4f3af93d5d5f21e743881feffffff0248957e01000000001976a914c1925e7398d325820bba18726c387e9d80047ef588ac00e1f5050000000017a9142d913627b881255c417787cc255ccad9a33ce48d8700000000"). Andrew can pass these contract strings through any communication channel (email/messenger).
+to Bob. This operation also return contract and contract transaction hexadecimal string that are used for next AT operations. E.g.:
+```
+"63a61429c36b8dd380e0426bdc1d834e74a630bfd5d1118876a914ebcf822c4a2cdb5f6a6b9c4a59b74d66461da5816704d728bd59b17576a91406fb26221375b1cbe2c17c14f1bc2510b9f8f8ff6888ac"
+"010000000267864c7145e43c84d13b514518cfdc7ca5cf2b04764ed2672caa9c8f6338a3e3010000006b483045022100901602e523f25e9659951d186eec7e8b9df9d194e8013fb6d7a05e4eafdbb61602207b66e0179a42c54d4fcfca2b1ccd89d56253cc83724593187713f6befb37866201210288ef714849ce7735b64ed886d056b80d0a384ca299090f684820d31e7682825afeffffff3ac58ce49bcef3d047ea80281659a78cd7ef8537ca2bfce336abdce41450d2d7000000006b483045022100bd1246fc18d26a9cc85c14fb60655da2f2e845af906504b8ba3acbb1b0ebf08202201ec2cd5a0c94e9e6b971ec3198be0ff57e91115342cd98ccece98d8b18294d86012103406e35c37b3b85481db7b7f7807315720dd6486c25e4f3af93d5d5f21e743881feffffff0248957e01000000001976a914c1925e7398d325820bba18726c387e9d80047ef588ac00e1f5050000000017a9142d913627b881255c417787cc255ccad9a33ce48d8700000000"
+```
+Andrew can pass these contract strings through any communication channel (email/messenger).
 
 Bob enters to **B1** private wallet and calls _ltcatomicswap auditcontract_ with parameters that he knows:
 ```
