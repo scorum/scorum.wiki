@@ -114,7 +114,7 @@ secret_hash = "29c36b8dd380e0426bdc1d834e74a630bfd5d111"
 ```
 Bob must check contract information to prevent fraud on the part of Andrew.
 
-After that, Bob enters to **B2** wallet and calls _atomicswap_participate_ with parameters:
+After that, Bob enters to **B2** private wallet and calls _atomicswap_participate_ with parameters:
 ```
 secret_hash = "29c36b8dd380e0426bdc1d834e74a630bfd5d111"
 participant = "bob2"
@@ -125,7 +125,7 @@ metadata = "Some additional Bob data..."
 This operation create contract that lives in **B2** 24 hours. Bob can refund it ahead of time, 
 but only before the contract will redeemed.
 
-Andrew enters to **B2** wallet and calls _atomicswap_auditcontract_ with parameters:
+Andrew enters to **B2** private wallet and calls _atomicswap_auditcontract_ with parameters:
 ```
 from = "bob2"
 to = "andrew2"
@@ -141,7 +141,7 @@ secret = "3e0b064c97247732a3b345ce7b2a835d928623cb2871c26db4c2539a38e61a16"
 ```
 This operation releaves secret and does first transfer 10 SCR in **B2** from **P_b2** to **I_b2**.
 
-Bob enters to **B2** wallet and calls _atomicswap_extractsecret_ with parameters:
+Bob enters to **B2** private wallet and calls _atomicswap_extractsecret_ with parameters:
 ```
 from = "bob2"
 to = "andrew2"
@@ -149,7 +149,7 @@ secret_hash = "29c36b8dd380e0426bdc1d834e74a630bfd5d111"
 ```
 to get releaved secret. Now Bob knows the secret to do second transfer.
 
-Bob enters to **B1** wallet and calls _atomicswap_redeem_ with parameters:
+Bob enters to **B1** private wallet and calls _atomicswap_redeem_ with parameters:
 ```
 from = "andrew"
 to = "bob"
@@ -202,7 +202,7 @@ contract= "63a61429c36b8dd380e0426bdc1d834e74a630bfd5d1118876a914ebcf822c4a2cdb5
 contract transaction = "010000000267864c7145e43c84d13b514518cfdc7ca5cf2b04764ed2672caa9c8f6338a3e3010000006b483045022100901602e523f25e9659951d186eec7e8b9df9d194e8013fb6d7a05e4eafdbb61602207b66e0179a42c54d4fcfca2b1ccd89d56253cc83724593187713f6befb37866201210288ef714849ce7735b64ed886d056b80d0a384ca299090f684820d31e7682825afeffffff3ac58ce49bcef3d047ea80281659a78cd7ef8537ca2bfce336abdce41450d2d7000000006b483045022100bd1246fc18d26a9cc85c14fb60655da2f2e845af906504b8ba3acbb1b0ebf08202201ec2cd5a0c94e9e6b971ec3198be0ff57e91115342cd98ccece98d8b18294d86012103406e35c37b3b85481db7b7f7807315720dd6486c25e4f3af93d5d5f21e743881feffffff0248957e01000000001976a914c1925e7398d325820bba18726c387e9d80047ef588ac00e1f5050000000017a9142d913627b881255c417787cc255ccad9a33ce48d8700000000"
 ```
 
-Bob enters to **B2** wallet and calls _atomicswap_participate_ with parameters:
+Bob enters to **B2** private wallet and calls _atomicswap_participate_ with parameters:
 ```
 secret_hash = "29c36b8dd380e0426bdc1d834e74a630bfd5d111"
 participant = "bob2"
@@ -211,7 +211,7 @@ amount = "0.010 SCR"
 metadata = "Some additional Bob data..." 
 ```
 
-Andrew enters to **B2** wallet and calls _atomicswap_auditcontract_ with parameters:
+Andrew enters to **B2** private wallet and calls _atomicswap_auditcontract_ with parameters:
 ```
 from = "bob2"
 to = "andrew2"
@@ -226,7 +226,7 @@ secret = "3e0b064c97247732a3b345ce7b2a835d928623cb2871c26db4c2539a38e61a16"
 ```
 to transfer 0.005 SCR in **B2** from **P_b2** to **I_b2**
 
-Bob enters to **B2** wallet and calls _atomicswap_extractsecret_ with parameters:
+Bob enters to **B2** private wallet and calls _atomicswap_extractsecret_ with parameters:
 ```
 from = "bob2"
 to = "andrew2"
