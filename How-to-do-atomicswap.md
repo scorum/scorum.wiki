@@ -79,12 +79,16 @@ In this case **B1** is Litecoin, **B2** is Scorum.
 
 //TODO
 
-## How to test
+## How to test on Scorum blockchains only
 
-There are Scorum and Litecoin blockchain in folowing test. **Imagine Litecoin has the same API for AT.**
+There are Scorum 1 (**B1**) and Scorum 2 (**B2**) blockchain in following test. **Blockchains have the same API for AT.**
 
-Let Alice want to exchange 15 LTC to 10 SCR. Alice owns 15 LTC on "1Cdid9KFAaatwczBwBttQcwXYCpvK8h7FK"
-and 0 SCR on "alice22". There is Bob owns 10 SCR on "bobMy" and 1 LTC on "1GdK9UzpHBzqzX2A9JFP3Di4weBwqgmoQA".
+Let Andrew want to exchange 15 SCR in **B1** to 10 SCR in **B2**. He asks Bob to help him.
+Andrew has two address: "andrew" (in **B1**), "andrew2" (in **B2**).
+Bob has two address: "bob" (in **B1**), "bob2" (in **B2**).
+Andrew wants and became initiator.
+Andrew (is **I**) owns 15 SCR on "andrew" (**I_b1**)
+and 0 SCR on "andrew2" (**I_b2**). There is Bob (is **P**) owns 10 SCR on "bob2" (**P_b2**) and 1 LTC on "bob" (**P_b1**).
 
 At the beginning, Alice enters to Litecoin wallet and calls _atomicswap_initiate_ with parameters: 
 ```
