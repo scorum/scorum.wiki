@@ -198,7 +198,7 @@ Bob has got the 15 LTC on "1GdK9UzpHBzqzX2A9JFP3Di4weBwqgmoQA".
 Now Bob owns 16 LTC on "1GdK9UzpHBzqzX2A9JFP3Di4weBwqgmoQA" and Alice owns 10 SCR on "alice22".
 That is all.
 
-## How to test on Scorum blockchain only
+## How to test on single Scorum blockchain
 
 Current Scorum implementation of AT allows to go in the same blockchains. In this case it is look like 
 two transferring: from **I1_b1** to **P1_b1** and from **P2_b1** to **I2_b1** (in this case **I** and **P** have two address in the same blockchain instead of one).
