@@ -87,10 +87,10 @@ Let Andrew want to exchange 15 SCR in **B1** to 10 SCR in **B2**. He asks Bob to
 Andrew has two address: "andrew" (in **B1**), "andrew2" (in **B2**).
 Bob has two address: "bob" (in **B1**), "bob2" (in **B2**).
 Andrew wants and became initiator.
-Andrew (is **I**) owns 15 SCR on "andrew" (**I_b1**)
-and 0 SCR on "andrew2" (**I_b2**). There is Bob (is **P**) owns 10 SCR on "bob2" (**P_b2**) and 1 LTC on "bob" (**P_b1**).
+Andrew (**I**) owns 20 SCR on "andrew" (**I_b1**) and 0 SCR on "andrew2" (**I_b2**). 
+There is Bob (**P**) owns 10 SCR on "bob2" (**P_b2**) and 1 LTC on "bob" (**P_b1**).
 
-At the beginning, Alice enters to Litecoin wallet and calls _atomicswap_initiate_ with parameters: 
+At the beginning, Andrew enters to **B1** wallet and calls _atomicswap_initiate_ with parameters: 
 ```
 initiator = "1Cdid9KFAaatwczBwBttQcwXYCpvK8h7FK",
 participant = "1GdK9UzpHBzqzX2A9JFP3Di4weBwqgmoQA"
