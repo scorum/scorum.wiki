@@ -25,7 +25,7 @@ create **C_P**. AT implementations in **B1** and **B2** must use same hash algor
 To declassify secret for **P**, **I** redeem contract (**C_P**), in fact, transfer tokens from  **P_b2** to **I_b2**. To get the tokens, **I** have to unveil secret for **P**.
 With secret **P** has got ability to redeem contract (**C_I**), in fact, transfer tokens from  **I_b1** to **P_b1**.
 
-## API
+## Scorum API
 
 Scorum implementation provides following wallet API for AT:
 
@@ -73,132 +73,97 @@ Scorum implementation provides following wallet API for AT:
 ```cpp
     std::vector<atomicswap_contract_api_obj> get_atomicswap_contracts(const std::string& owner);
 ```
+
+## How to test on Scorum blockchains only
+
+There are Scorum 1 (**B1**) and Scorum 2 (**B2**) blockchain in following test. 
+**In this case blockchains have the same API for AT.**
+
+Let Andrew want to exchange 0.015 SCR in **B1** to 0.010 SCR in **B2**. He asks Bob to help him, but Andrew does not trust him very much.
+Andrew has two address: "andrew" (in **B1**), "andrew2" (in **B2**).
+Bob has two address: "bob" (in **B1**), "bob2" (in **B2**).
+Andrew wants and became initiator (**I**).
+Andrew (**I**) owns 0.020 SCR on "andrew" (**I_b1**) and 0.000 SCR on "andrew2" (**I_b2**). 
+Bob (**P**) owns 0.010 SCR on "bob2" (**P_b2**) and 0.001 SCR on "bob" (**P_b1**).
+Bob have to known Andrew addresses: **I_b1**, **I_b2**. As well as Andrew have to known Bob addresses: **P_b1**, **P_b2**.
+
+AT consists of two transfers. There are 0.015 SCR in **B1** from **I_b1** to **P_b1** and
+transfer 0.010 SCR in **B2** from **P_b2** to **I_b2**.
+
+At the beginning, Andrew enters to **B1** private wallet and calls _atomicswap_initiate_ with parameters: 
+```
+initiator = "andrew",
+participant = "bob"
+amount = "0.015 SCR"
+metadata = "Some additional Andrew data..." 
+```
+This call create hexadecimal secret string and RIPEMD160 hash of the secret (e.g. 
+"3e0b064c97247732a3b345ce7b2a835d928623cb2871c26db4c2539a38e61a16", "29c36b8dd380e0426bdc1d834e74a630bfd5d111").
+Andrew can pass the hash string (not the secret!) through any communication channel (email/messenger)
+to Bob. At last, this operation create contract that lives in **B1** 48 hours and Andrew can't refund it
+all this time.
+
+Bob enters to **B1** private wallet and calls _atomicswap_auditcontract_ with parameters that he knows:
+```
+from = "andrew",
+to = "bob"
+secret_hash = "29c36b8dd380e0426bdc1d834e74a630bfd5d111" 
+```
+Bob must check contract information to prevent fraud on the part of Andrew.
+
+After that, Bob enters to **B2** wallet and calls _atomicswap_participate_ with parameters:
+```
+secret_hash = "29c36b8dd380e0426bdc1d834e74a630bfd5d111"
+participant = "bob2"
+initiator = "andrew2",
+amount = "0.010 SCR"
+metadata = "Some additional Bob data..." 
+```
+This operation create contract that lives in **B2** 24 hours. Bob can refund it ahead of time, 
+but only before the contract will redeemed.
+
+Andrew enters to **B2** wallet and calls _atomicswap_auditcontract_ with parameters:
+```
+from = "bob2",
+to = "andrew2"
+secret_hash = "29c36b8dd380e0426bdc1d834e74a630bfd5d111" 
+```
+to prevent fraud on the part of Bob.
+ 
+If everything fine, Andrew calls  _atomicswap_redeem_ with parameters:
+```
+from = "bob2",
+to = "andrew2"
+secret = "3e0b064c97247732a3b345ce7b2a835d928623cb2871c26db4c2539a38e61a16" 
+```
+This operation releaves secret and does first transfer 10 SCR in **B2** from **P_b2** to **I_b2**.
+
+Bob enters to **B2** wallet and calls _atomicswap_extractsecret_ with parameters:
+```
+from = "bob2",
+to = "andrew2"
+secret_hash = "29c36b8dd380e0426bdc1d834e74a630bfd5d111" 
+```
+to get releaved secret. Now Bob knows the secret to do second transfer.
+
+Bob enters to **B1** wallet and calls _atomicswap_redeem_ with parameters:
+```
+from = "andrew",
+to = "bob"
+secret = "3e0b064c97247732a3b345ce7b2a835d928623cb2871c26db4c2539a38e61a16" 
+```
+This operation transfer 15 SCR in **B1** from **I_b1** to **P_b1**.
+
+Now Andrew (**I**) owns 0.005 SCR on "andrew" (**I_b1**) and 0.010 SCR on "andrew2" (**I_b2**). 
+Bob (**P**) owns 0.000 SCR on "bob2" (**P_b2**) and 0.016 SCR on "bob" (**P_b1**).
+
+## How to test on single Scorum blockchain
+
+Current Scorum implementation of AT allows to go in the same blockchains. In this case it is look like 
+two transferring: from **I1_b1** to **P1_b1** and from **P2_b1** to **I2_b1** (in this case **I** and **P** must have two address (instead of one) in the same blockchain).
+
 ### How to test Scorum <-> Litecoin swap
 
 In this case **B1** is Litecoin, **B2** is Scorum.
 
 //TODO
-
-## How to test on Scorum blockchains only
-
-There are Scorum 1 (**B1**) and Scorum 2 (**B2**) blockchain in following test. **Blockchains have the same API for AT.**
-
-Let Andrew want to exchange 15 SCR in **B1** to 10 SCR in **B2**. He asks Bob to help him.
-Andrew has two address: "andrew" (in **B1**), "andrew2" (in **B2**).
-Bob has two address: "bob" (in **B1**), "bob2" (in **B2**).
-Andrew wants and became initiator.
-Andrew (**I**) owns 20 SCR on "andrew" (**I_b1**) and 0 SCR on "andrew2" (**I_b2**). 
-There is Bob (**P**) owns 10 SCR on "bob2" (**P_b2**) and 1 LTC on "bob" (**P_b1**).
-
-At the beginning, Andrew enters to **B1** wallet and calls _atomicswap_initiate_ with parameters: 
-```
-initiator = "1Cdid9KFAaatwczBwBttQcwXYCpvK8h7FK",
-participant = "1GdK9UzpHBzqzX2A9JFP3Di4weBwqgmoQA"
-amount = "15.000 LTC"
-secret = "the Alice secret"
-metadata = 
-```
-```json
-"{"owner": "Alice", "title": "Exchange operation", "from": "15 LTC", "to": "10 SCR"}"
-```
-She obtains RIPEMD160 hash of the secret "f8640b49daaca7d90f1ad1dfc37e3d75292eb4da" and share it for Bob.
-Alice can pass the hash through any communication channel (email/messenger).
-
-API allows to obtain the hash without any external actions from Alice. Look at the view
-after _atomicswap_initiate_ evoking, if Alice left 'secret' parameter empty (API has generated the secret string):
-```
-------------------------------------------------------------------------------------------
-From:                                                   1Cdid9KFAaatwczBwBttQcwXYCpvK8h7FK
-To:                                                     1GdK9UzpHBzqzX2A9JFP3Di4weBwqgmoQA
-Amount:                                                                         15.000 LTC
-------------------------------------------------------------------------------------------
-SECRET:                                      oczdiv8giQy3bPYQiSBzFtrefMuByw2D4neCK5UtLTNKe
-Secret Hash:                                      63cd4c0447ff8055e5092f19bcb4d51e3326c623
-```
-* the hash has calculated here ('Secret Hash' field)
-
-Bob enters to Scorum wallet and calls _atomicswap_participate_ with parameters:
-```
-participant = "bobMy"
-initiator = "alice22",
-amount = "10.000 SCR"
-secret_hash = "f8640b49daaca7d90f1ad1dfc37e3d75292eb4da"
-metadata = 
-```
-```json
-"{"owner": "Bob", "title": "Exchange operation", "from": "10 SCR", "to": "15 LTC"}"
-```
-Bob has known Alice address and the hash already.
- 
-Alice enters to Scorum wallet to audit Bob contract. She calls _atomicswap_auditcontract_ with parameters:
-```
-from = "bobMy"
-to = "alice22",
-secret_hash = "f8640b49daaca7d90f1ad1dfc37e3d75292eb4da"
-```
-to see (use GUI to view more friendly output):
-```
-------------------------------------------------------------------------------------------
-From:                                                                                bobMy
-To:                                                                                alice22
-Amount:                                                                         10.000 SCR
-Created:                                                               2018-01-03T09:17:39
-Deadline:                                                              2018-01-04T09:17:39
-------------------------------------------------------------------------------------------
-Secret Hash:                                      f8640b49daaca7d90f1ad1dfc37e3d75292eb4da
-------------------------------------------------------------------------------------------
-Metadata: {"owner": "Bob", "title": "Exchange operation", "from": "10 SCR", "to": "15 LTC"}
-```
-* note that contract has 24 hour lifetime 
-
-Bob enters to Litecoin to audit Alice contract. He calls _atomicswap_auditcontract_ with parameters:
-```
-from = "1Cdid9KFAaatwczBwBttQcwXYCpvK8h7FK"
-to = "1GdK9UzpHBzqzX2A9JFP3Di4weBwqgmoQA",
-secret_hash = "f8640b49daaca7d90f1ad1dfc37e3d75292eb4da"
-```
-to see:
-```
-------------------------------------------------------------------------------------------
-From:                                                   1Cdid9KFAaatwczBwBttQcwXYCpvK8h7FK
-To:                                                     1GdK9UzpHBzqzX2A9JFP3Di4weBwqgmoQA
-Amount:                                                                         15.000 LTC
-Created:                                                               2018-01-03T10:12:01
-Deadline:                                                              2018-01-05T10:12:01
-------------------------------------------------------------------------------------------
-Secret Hash:                                      f8640b49daaca7d90f1ad1dfc37e3d75292eb4da
-------------------------------------------------------------------------------------------
-Metadata: 
-{"owner": "Alice", "title": "Exchange operation", "from": "15 LTC", "to": "10 SCR"}
-```
-* note that contract has 48 hour lifetime 
-
-Bob has no Alice secret to redeem Alice contract (to get 15 LTC) at this moment.
-But Alice has. If Alice is satisfied with Bob contract she redeems it evoking _atomicswap_redeem_ with parameters:
-```
-from = "bobMy"
-to = "alice22",
-secret = "the Alice secret"
-```
-Alice has got the 10 SCR on "alice22". She can't refund her contract (48 hours) and Bob has got the secret.
-After that, Bob calls _atomicswap_extractsecret_ with parameters:
-```
-from = "bobMy"
-to = "alice22",
-secret_hash = "f8640b49daaca7d90f1ad1dfc37e3d75292eb4da"
-```
-to get "the Alice secret".
-Finally, Bob enters to Litecoin wallet to evoke _atomicswap_redeem_ with parameters:
-```
-from = "1Cdid9KFAaatwczBwBttQcwXYCpvK8h7FK"
-to = "1GdK9UzpHBzqzX2A9JFP3Di4weBwqgmoQA",
-secret = "the Alice secret"
-```
-Bob has got the 15 LTC on "1GdK9UzpHBzqzX2A9JFP3Di4weBwqgmoQA".
-Now Bob owns 16 LTC on "1GdK9UzpHBzqzX2A9JFP3Di4weBwqgmoQA" and Alice owns 10 SCR on "alice22".
-That is all.
-
-## How to test on single Scorum blockchain
-
-Current Scorum implementation of AT allows to go in the same blockchains. In this case it is look like 
-two transferring: from **I1_b1** to **P1_b1** and from **P2_b1** to **I2_b1** (in this case **I** and **P** have two address in the same blockchain instead of one).
