@@ -240,3 +240,8 @@ contract transaction = "010000000267864c7145e43c84d13b514518cfdc7ca5cf2b04764ed2
 secret = "3e0b064c97247732a3b345ce7b2a835d928623cb2871c26db4c2539a38e61a16"
 ```
 to transfer 0.2 LTC in **B1** from **I_b1** to **P_b1**
+
+### Swap between Scorum and Ethereum
+
+//on development...
+
