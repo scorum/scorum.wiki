@@ -35,8 +35,10 @@ Scorum implementation provides following wallet API for AT:
                                                            const std::string& participant,
                                                            const asset& amount,
                                                            const std::string& metadata,
+                                                           const uint8_t secret_length,
                                                            const bool broadcast);
 ```
+ _secret_length_ - Use 0 to produce random length secret. Use 32 for negotiation with Ethereum.
 - **C_P** creation
 ```cpp
     annotated_signed_transaction atomicswap_participate(const std::string& secret_hash,
