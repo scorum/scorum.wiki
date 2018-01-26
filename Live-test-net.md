@@ -13,7 +13,7 @@ scorum/testnet:0.0.4
 [scorum-test-net-0.0.4.tar.bzip2](https://scorumcoins.blob.core.windows.net/testnet/0.0.4/scorum-test-net-0.0.4.tar.bzip2)
 * Extract
 ```
-tar -xf https://scorumcoins.blob.core.windows.net/testnet/0.0.4/scorum-test-net-0.0.4.tar.bzip2
+tar -xf scorum-test-net-0.0.4.tar.bzip2
 ```
 * Run
 ```
