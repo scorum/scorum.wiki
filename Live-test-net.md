@@ -23,7 +23,7 @@ tar -xf https://scorumcoins.blob.core.windows.net/testnet/0.0.4/scorum-test-net-
 ```
 
 In case you want to setup your witness, stop `scorumd` process
-Edit config.ini files. Setup 
+Edit `config.ini` file. Setup 
 ```
 witness-name="your_user_name"
 private-key=YOURPRIVATEKEY
