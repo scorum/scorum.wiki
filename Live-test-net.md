@@ -9,11 +9,11 @@ scorum/testnet:0.0.4
 ```
 
 2. With compiled binaries (Ubuntu 16.04)
-2.1 Download
+* Download
 ```https://scorumcoins.blob.core.windows.net/testnet/0.0.4/scorum-test-net-0.0.4.tar.bzip2```
-2.2 Extract
+* Extract
 tar -xf https://scorumcoins.blob.core.windows.net/testnet/0.0.4/scorum-test-net-0.0.4.tar.bzip2
-2.3 Run
+* Run
 ./scorumd
 
 In case you want to setup your witness, stop ```scorumd``` process
