@@ -1,6 +1,6 @@
 ## How to run your node and connect to the Scorum live test net ?
 
-1. With docker container
+* With docker container
 ```
 docker run -d -t -i \
 -e SCORUMD_WITNESS_NAME='{your_witness_name}' \
@@ -8,14 +8,14 @@ docker run -d -t -i \
 scorum/testnet:0.0.4
 ```
 
-2. With compiled binaries (Ubuntu 16.04)
-* Download
+* With compiled binaries (Ubuntu 16.04)
+1. Download
 [scorum-test-net-0.0.4.tar.bzip2](https://scorumcoins.blob.core.windows.net/testnet/0.0.4/scorum-test-net-0.0.4.tar.bzip2)
-* Extract
+2. Extract
 ```
 tar -xf scorum-test-net-0.0.4.tar.bzip2
 ```
-* Run
+3. Run
 ```
 ./scorumd
 ```
