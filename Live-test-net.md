@@ -29,9 +29,9 @@ private-key=YOURPRIVATEKEY
 ## Cain info
 
 ### Chain id
-`
+```
 622df415707f4a1521f2c26c84330e5dde0a02f7be175433c91d7bdd3d6471d2
-`
+```
 
 ### You could connect to your node with `cli_wallet`
 ```
