@@ -26,7 +26,7 @@ Edit `config.ini` file. Setup
 witness-name="your_user_name"
 private-key=YOURPRIVATEKEY
 ```
-## Cain info
+## Chain info
 
 ### Chain id
 ```
