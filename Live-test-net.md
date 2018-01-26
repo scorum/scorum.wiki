@@ -48,6 +48,6 @@ node5-testnet.scorum.com:8090
 ```
 
 ### Checksum
-*[scorum-test-net-0.0.4.tar.bzip2.md5](https://scorumcoins.blob.core.windows.net/testnet/0.0.4/scorum-test-net-0.0.4.tar.bzip2.md5)
-*[scorumd.md5](https://scorumcoins.blob.core.windows.net/testnet/0.0.4/scorumd.md5)
-*[cli_wallet.md5](https://scorumcoins.blob.core.windows.net/testnet/0.0.4/cli_wallet.md5)
+* [scorum-test-net-0.0.4.tar.bzip2.md5](https://scorumcoins.blob.core.windows.net/testnet/0.0.4/scorum-test-net-0.0.4.tar.bzip2.md5)
+* [scorumd.md5](https://scorumcoins.blob.core.windows.net/testnet/0.0.4/scorumd.md5)
+* [cli_wallet.md5](https://scorumcoins.blob.core.windows.net/testnet/0.0.4/cli_wallet.md5)
