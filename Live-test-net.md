@@ -48,7 +48,7 @@ node5-testnet.scorum.com:8090
 ```
 
 ### 
-[Grab one of existent accounts](test+net+existent+accounts)
+[Grab one of existent accounts](Testnet+existent+accounts)
 
 ### Checksum
 * [scorum-test-net-0.0.4.tar.bzip2.md5](https://scorumcoins.blob.core.windows.net/testnet/0.0.4/scorum-test-net-0.0.4.tar.bzip2.md5)
