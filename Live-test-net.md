@@ -26,6 +26,8 @@ Edit `config.ini` file. Setup
 ```
 witness-name="your_user_name"
 private-key=YOURPRIVATEKEY
+seed-node = node1-testnet.scorum.com:2001
+seed-node = node2-testnet.scorum.com:2001
 ```
 ## Chain info
 
