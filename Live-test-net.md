@@ -22,14 +22,14 @@ tar -xf https://scorumcoins.blob.core.windows.net/testnet/0.0.4/scorum-test-net-
 ./scorumd
 ```
 
-In case you want to setup your witness, stop ```scorumd``` process
+In case you want to setup your witness, stop `scorumd` process
 Edit config.ini files. Setup 
 ```
 witness-name="your_user_name"
 private-key=YOURPRIVATEKEY
 ```
 
-### You could connect to your node with cli_wallet
+### You could connect to your node with `cli_wallet`
 ```
 cli_wallet --server-rpc-endpoint ws://{your_doker_container_ip_address}:8090
 ```
