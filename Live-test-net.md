@@ -1,9 +1,26 @@
-## How to run your node and connect to the Scorum live test net
+## How to run your node and connect to the Scorum live test net ?
+
+1. With docker container
 ```
 docker run -d -t -i \
 -e SCORUMD_WITNESS_NAME='{your_witness_name}' \
 -e SCORUMD_PRIVATE_KEY='{your_witness_private_key}' \
 scorum/testnet:0.0.4
+```
+
+2. With compiled binaries (Ubuntu 16.04)
+2.1 Download
+```https://scorumcoins.blob.core.windows.net/testnet/0.0.4/scorum-test-net-0.0.4.tar.bzip2```
+2.2 Extract
+tar -xf https://scorumcoins.blob.core.windows.net/testnet/0.0.4/scorum-test-net-0.0.4.tar.bzip2
+2.3 Run
+./scorumd
+
+In case you want to setup your witness, stop ```scorumd``` process
+Edit config.ini files. Setup 
+```
+witness-name="your_user_name"
+private-key=YOURPRIVATEKEY
 ```
 
 ### You could connect to your node with cli_wallet
