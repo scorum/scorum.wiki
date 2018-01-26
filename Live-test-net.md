@@ -6,7 +6,7 @@ docker run -d -t -i \
 -e SCORUMD_WITNESS_NAME='{your_witness_name}' \
 -e SCORUMD_PRIVATE_KEY='{your_witness_private_key}' \
 -e SCORUMD_SEED_NODES='node1-testnet.scorum.com:2001 node2-testnet.scorum.com:2001' \
-scorum/testnet:0.0.4
+scorum/testnet:0.0.5
 ```
 
 * With compiled binaries (Ubuntu 16.04)
