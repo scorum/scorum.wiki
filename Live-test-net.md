@@ -6,15 +6,15 @@ docker run -d -t -i \
 -e SCORUMD_WITNESS_NAME='{your_witness_name}' \
 -e SCORUMD_PRIVATE_KEY='{your_witness_private_key}' \
 -e SCORUMD_SEED_NODES='node1-testnet.scorum.com:2001 node2-testnet.scorum.com:2001' \
-scorum/testnet:0.0.4
+scorum/testnet:0.0.5
 ```
 
-* With compiled binaries (Ubuntu 16.04)
+* With precompiled binaries (Ubuntu 16.04)
 1. Download
-[scorum-test-net-0.0.4.tar.bzip2](https://scorumcoins.blob.core.windows.net/testnet/0.0.4/scorum-test-net-0.0.4.tar.bzip2)
+[scorum-test-net-0.0.5.tar.bzip2](https://scorumcoins.blob.core.windows.net/testnet/0.0.4/scorum-test-net-0.0.5.tar.bzip2)
 2. Extract
 ```
-tar -xf scorum-test-net-0.0.4.tar.bzip2
+tar -xf scorum-test-net-0.0.5.tar.bzip2
 ```
 3. Run
 ```
@@ -29,11 +29,15 @@ private-key=YOURPRIVATEKEY
 seed-node = node1-testnet.scorum.com:2001
 seed-node = node2-testnet.scorum.com:2001
 ```
+
+* If you compiled binaries yourself, you need use this genesis.json
+[genesis.json](https://scorumcoins.blob.core.windows.net/testnet/0.0.4/genesis.json)
+
 ## Chain info
 
 ### Chain id
 ```
-622df415707f4a1521f2c26c84330e5dde0a02f7be175433c91d7bdd3d6471d2
+c035009cd79ca5f655d6286b3b2e50cce46aa69bb68af18dd5edee583487833d
 ```
 
 ### You could connect to your node with `cli_wallet`
