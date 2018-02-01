@@ -23,8 +23,8 @@ tar -xf scorum-test-net-0.0.5.tar.bzip2
 
 In case you want to setup your witness, stop `scorumd` process and edit `config.ini` file:
 ```
-witness-name="your_user_name"
-private-key=YOURPRIVATEKEY
+witness-name = "your_user_name"
+private-key = YOURPRIVATEKEY
 seed-node = node1-testnet.scorum.com:2001
 seed-node = node2-testnet.scorum.com:2001
 ```
