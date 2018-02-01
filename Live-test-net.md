@@ -21,8 +21,7 @@ tar -xf scorum-test-net-0.0.5.tar.bzip2
 ./scorumd
 ```
 
-In case you want to setup your witness, stop `scorumd` process
-Edit `config.ini` file. Setup 
+In case you want to setup your witness, stop `scorumd` process and edit `config.ini` file:
 ```
 witness-name="your_user_name"
 private-key=YOURPRIVATEKEY
