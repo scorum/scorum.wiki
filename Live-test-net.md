@@ -1,6 +1,6 @@
 ## How to run your node and connect to the Scorum live test net ?
 
-* With docker container
+### With docker container
 ```
 docker run -d -t -i \
 -e SCORUMD_WITNESS_NAME='{your_witness_name}' \
@@ -9,7 +9,7 @@ docker run -d -t -i \
 scorum/testnet:0.0.5
 ```
 
-* With precompiled binaries (Ubuntu 16.04)
+### With precompiled binaries (Ubuntu 16.04)
 1. Download
 [scorum-test-net-0.0.5.tar.bzip2](https://scorumcoins.blob.core.windows.net/testnet/0.0.4/scorum-test-net-0.0.5.tar.bzip2)
 2. Extract
@@ -20,16 +20,43 @@ tar -xf scorum-test-net-0.0.5.tar.bzip2
 ```
 ./scorumd
 ```
-
-In case you want to setup your witness, stop `scorumd` process and edit `config.ini` file:
+4. Setup your witness, stop `scorumd` process and edit `config.ini` file:
 ```
 witness-name = "your_user_name"
 private-key = YOURPRIVATEKEY
 seed-node = node1-testnet.scorum.com:2001
 seed-node = node2-testnet.scorum.com:2001
 ```
+### Compiling binaries
+1. Checkout and build scorumd
+```
+git clone https://github.com/scorum/scorum.git
+cd scorum
+git checkout live-testnet
+git submodule update --init --recursive
+mkdir build && cd build
 
-* If you compiled binaries yourself, you need use this [genesis.json](https://scorumcoins.blob.core.windows.net/testnet/0.0.4/genesis.json)
+cmake \
+-DCMAKE_INSTALL_PREFIX=/usr/local/scorumd-full \
+-DCMAKE_BUILD_TYPE=Release \
+-DLOW_MEMORY_NODE=OFF \
+-DCLEAR_VOTES=OFF \
+-DSKIP_BY_TX_ID=ON \
+-DBUILD_SCORUM_TESTNET=OFF \
+..
+
+make -j$(nproc)
+```
+2. Run scorumd it will generate witness_node_data_dir/config.ini
+```
+cd programs/scorumd
+./scorumd
+```
+3. Stop `scorumd` and edit `config.ini` step 4 above
+4. Rerun `scorumd`
+
+
+* If you compiled binaries yourself with different genesis, you need use this [genesis.json](https://scorumcoins.blob.core.windows.net/testnet/0.0.4/genesis.json)
 ```
 ./scorumd --genesis-json genesis.json
 ```
