@@ -31,6 +31,9 @@ seed-node = node2-testnet.scorum.com:2001
 
 * If you compiled binaries yourself, you need use this genesis.json
 [genesis.json](https://scorumcoins.blob.core.windows.net/testnet/0.0.4/genesis.json)
+```
+scorumd --genesis-json genesis.json
+```
 
 ## Chain info
 
