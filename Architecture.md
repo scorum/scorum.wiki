@@ -1,2 +1,3 @@
-*  [Genesis block](Genesis+block)
-*  [Operations and evaluators](Operations+and+evaluators)
+* [Genesis block](Genesis+block)
+* [Witness schedule](Witness+schedule)
+* [Operations and evaluators](Operations+and+evaluators)
