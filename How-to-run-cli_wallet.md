@@ -1,5 +1,5 @@
 1. Start `cli_wallet`.
-```
+```bash
 > ./cli_wallet
 ```
 2. Use the following command to set your password. 
