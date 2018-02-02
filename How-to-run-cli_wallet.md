@@ -1,9 +1,9 @@
 1. Start `cli_wallet`.
-```bash
+```
 ./cli_wallet
 ```
 2. Use the following command to set your password. 
-```bash
+```
 >> set_password yourpassword
 ```
 3. Unlock the wallet with your password 
