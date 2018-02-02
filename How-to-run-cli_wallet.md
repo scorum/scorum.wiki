@@ -1,4 +1,7 @@
 1. Start `cli_wallet`.
+```
+> ./cli_wallet
+```
 2. Use the following command to set your password. 
 ```
 >> set_password yourpassword
