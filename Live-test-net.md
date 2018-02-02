@@ -1,7 +1,7 @@
 ## How to run your node and connect to the Scorum live test net ?
 
 ### With docker container
-```
+```bash
 docker run -d -t -i \
 -e SCORUMD_WITNESS_NAME='{your_witness_name}' \
 -e SCORUMD_PRIVATE_KEY='{your_witness_private_key}' \
@@ -13,15 +13,15 @@ scorum/testnet:0.0.5
 1. Download
 [scorum-test-net-0.0.5.tar.bzip2](https://scorumcoins.blob.core.windows.net/testnet/0.0.4/scorum-test-net-0.0.5.tar.bzip2)
 2. Extract
-```
+```bash
 tar -xf scorum-test-net-0.0.5.tar.bzip2
 ```
 3. Run
-```
+```bash
 ./scorumd
 ```
 4. Setup your witness, stop `scorumd` process and edit `config.ini` file:
-```
+```ini
 witness-name = "your_user_name"
 private-key = YOURPRIVATEKEY
 seed-node = node1-testnet.scorum.com:2001
@@ -29,7 +29,7 @@ seed-node = node2-testnet.scorum.com:2001
 ```
 ### Compiling binaries
 1. Checkout and build scorumd
-```
+```bash
 git clone https://github.com/scorum/scorum.git
 cd scorum
 git checkout live-testnet
@@ -48,7 +48,7 @@ cmake \
 make -j$(nproc)
 ```
 2. Run scorumd it will generate witness_node_data_dir/config.ini
-```
+```bash
 cd programs/scorumd
 ./scorumd
 ```
