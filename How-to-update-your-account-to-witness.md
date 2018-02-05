@@ -1,14 +1,14 @@
-1. **Start `cli_wallet`.**
+1. Start `cli_wallet`.
 ```
 ./cli_wallet
 ```
-2. **Unlock the wallet with your password.**
+2. Unlock the wallet with your password.
 ```
->> unlock yourpassword
+>>> unlock yourpassword
 ```
-3. **Generate block signing key**
+3. Generate block signing key
 ```
->> suggest_brain_key 
+>>> suggest_brain_key 
 ```
 output example:
 ```
@@ -18,17 +18,17 @@ output example:
   "pub_key": "SCR5Y7q28pQfTKEYKGub2uGFw33wCo3aSK67Y2cSpvYeB9otcH714"
 }
 ```
-4. **Update your account to make it witness with update_witness call**
-
-_update_witness (const std::string &witness_name, const std::string &url, const public_key_type &block_signing_key, const chain_properties &props, bool broadcast=false)_
-
+4. Update your account to make it witness with update_witness call
+```cpp
+update_witness (string &witness_name, string url, public_key_type block_signing_key, chain_properties props, bool broadcast=false)
+```
 Update a witness object owned by the given account.
 Parameters:
-*     witness_name	The name of the witness account.
-*     url	A URL containing some information about the witness. The empty string makes it remain the same.
-*     block_signing_key	The new block signing public key
-*     props	The chain properties the witness is voting on.
-*     broadcast	true if you wish to broadcast the transaction. 
+* `witness_name` name of the witness account.
+* `url` URL containing some information about the witness. The empty string makes it remain the same.
+* `block_signing_key` new block signing public key
+* `props` The chain properties the witness is voting on.
+* `broadcast` true if you wish to broadcast the transaction. 
 ```
->> update_witness "accountname" "https://url-with-witness-info.com" "PUB_KEY_FROM_STEP_3" {"account_creation_fee": "0.001 SCR", "maximum_block_size": 131072} true
+>>> update_witness "accountname" "https://url-with-witness-info.com" "PUB_KEY_FROM_STEP_3" {"account_creation_fee": "0.001 SCR", "maximum_block_size": 131072} true
 ```
