@@ -3,3 +3,4 @@
 * [How to generate key](How+to+generate+key)
 * [How to do atomicswap](How+to+do+atomicswap)
 * [How to create budget](How+to+create+budget)
+* [How to update your account to witness](How-to-update-your-account-to-witness)
