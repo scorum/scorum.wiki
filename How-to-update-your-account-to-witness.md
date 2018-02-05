@@ -2,7 +2,7 @@
 ```
 ./cli_wallet
 ```
-2. **Unlock the wallet with your password **
+2. **Unlock the wallet with your password.**
 ```
 >> unlock yourpassword
 ```
