@@ -4,11 +4,11 @@
 ```
 2. Unlock the wallet with your password.
 ```
->>> unlock yourpassword
+locked >>> unlock yourpassword
 ```
 3. Generate block signing key
 ```
->>> suggest_brain_key 
+unlocked >>> suggest_brain_key 
 ```
 output example:
 ```
@@ -30,5 +30,5 @@ Parameters:
 * `props` The chain properties the witness is voting on.
 * `broadcast` true if you wish to broadcast the transaction. 
 ```
->>> update_witness "accountname" "https://url-with-witness-info.com" "PUB_KEY_FROM_STEP_3" {"account_creation_fee": "0.001 SCR", "maximum_block_size": 131072} true
+unlocked >>> update_witness accountname "https://url-with-witness-info.com" "PUB_KEY_FROM_STEP_3" {"account_creation_fee": "0.001 SCR", "maximum_block_size": 131072} true
 ```
