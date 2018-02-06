@@ -1,4 +1,4 @@
-Updating witness schedule occurs every block divisible by 21(SCORUM_MAX_WITNESSES).Distance between such 2 consecutive blocks is called raund.This procedure invokes next steps :
+Updating witness schedule occurs every block divisible by 21(SCORUM_MAX_WITNESSES).Distance between such 2 consecutive blocks is called round.This procedure invokes next steps :
 1. Choosing 20(SCORUM_MAX_VOTED_WITNESSES) or less witnesses from DB with not NULL signing_key.
 2. Choosing 1(SCORUM_MAX_RUNNER_WITNESSES)runner with not NULL signing_key.Runner is the witness with minimal virtual_scheduled_time and it wasn't chosen at step 1.
 3. Shuffle them all to get random order of signing block.
