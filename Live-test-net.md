@@ -2,19 +2,15 @@
 
 ### With docker container
 ```bash
-docker run -d -t -i \
--e SCORUMD_WITNESS_NAME='{your_witness_name}' \
--e SCORUMD_PRIVATE_KEY='{your_witness_private_key}' \
--e SCORUMD_SEED_NODES='node1-testnet.scorum.com:2001 node2-testnet.scorum.com:2001' \
-scorum/testnet:0.0.5
+docker run -d -t -i -v /path/to/data_dir/:/var/lib/scorumd scorum/testnet:0.0.9.1685c6e
 ```
 
 ### With precompiled binaries (Ubuntu 16.04)
 1. Download
-[scorum-test-net-0.0.5.tar.bzip2](https://scorumcoins.blob.core.windows.net/testnet/0.0.4/scorum-test-net-0.0.5.tar.bzip2)
+[scorumd_0.0.9_1685c6e.tar.gz](https://scblockchain.blob.core.windows.net/testnet/scorumd_0.0.9_1685c6e.tar.gz)
 2. Extract
 ```bash
-tar -xf scorum-test-net-0.0.5.tar.bzip2
+tar -xf scorumd_0.0.9_1685c6e.tar.gz
 ```
 3. Run
 ```bash
@@ -32,7 +28,6 @@ seed-node = node2-testnet.scorum.com:2001
 ```bash
 git clone https://github.com/scorum/scorum.git
 cd scorum
-git checkout live-testnet
 git submodule update --init --recursive
 mkdir build && cd build
 
