@@ -11,7 +11,7 @@ tocuh ~/scorumd/config.ini
 # edit config.ini with your favorite editor
 ```
 3. Set your witness information
-```
+```ini
 witness-name = "your_user_name"
 private-key = YOURPRIVATEKEY
 ```
