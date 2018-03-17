@@ -51,7 +51,7 @@ cd programs/scorumd
 4. Rerun `scorumd`
 
 
-* If you compiled binaries yourself with different genesis, you need use this [genesis.json](https://scorumcoins.blob.core.windows.net/testnet/0.0.4/genesis.json)
+* If you compiled binaries yourself with different genesis, you need use this [genesis.json](https://raw.githubusercontent.com/scorum/scorum/develop/genesis.json)
 ```
 ./scorumd --genesis-json genesis.json
 ```
@@ -60,33 +60,32 @@ cd programs/scorumd
 
 ### Chain id
 ```
-c035009cd79ca5f655d6286b3b2e50cce46aa69bb68af18dd5edee583487833d
+2bb5598581b66ce483886e3fbe8baeeac8d94e9f8b84ac678310174d766ba9a0
 ```
 
 ### You could connect to your node with `cli_wallet`
 ```
-cli_wallet --server-rpc-endpoint ws://{your_doker_container_ip_address}:8090
+cli_wallet --server-rpc-endpoint ws://{your_doker_container_ip_address}:{rpc_port}
 ```
 
 ### Seeds
 ```
-node1-testnet.scorum.com:2001 
-node2-testnet.scorum.com:2001
+seed1-testnet.scorum.com:2001
+seed1-testnet.scorum.com:2002
+seed1-testnet.scorum.com:2003
+seed1-testnet.scorum.com:2004
 ```
 
 ### Open rpc
 ```
-node1-testnet.scorum.com:8090
-node2-testnet.scorum.com:8090
-node3-testnet.scorum.com:8090
-node4-testnet.scorum.com:8090
-node5-testnet.scorum.com:8090
+blockchain.scorum.com:8001
+blockchain.scorum.com:8002
+blockchain.scorum.com:8003
+blockchain.scorum.com:8004
 ```
 
 ### 
 [Grab one of existent accounts](Testnet+existent+accounts)
 
 ### Checksum
-* [scorum-test-net-0.0.5.tar.bzip2.md5](https://scorumcoins.blob.core.windows.net/testnet/0.0.4/scorum-test-net-0.0.5.tar.bzip2.md5)
-* [scorumd.md5](https://scorumcoins.blob.core.windows.net/testnet/0.0.4/scorumd.md5)
-* [cli_wallet.md5](https://scorumcoins.blob.core.windows.net/testnet/0.0.4/cli_wallet.md5)
+2370f33bbd03a5f5c6eae2c5226295b235afc7ed348d2284d3f3a1f0d8866db7  scorumd_0.0.9_1685c6e.tar.gz
