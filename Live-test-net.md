@@ -1,8 +1,28 @@
 ## How to run your node and connect to the Scorum live test net ?
 
 ### With docker container
+1. create `data_dir` for scorumd
+```bash
+mkdir ~/scorumd
+```
+2. Download config.ini example file
+```bash
+mkdir ~/scorumd
+cd ~/scorumd
+wget config.ini
+```
+3. Set your witness information
+```
+witness-name = "your_user_name"
+private-key = YOURPRIVATEKEY
+```
+4. Run docker container
 ```bash
 docker run -d -t -i -v /path/to/data_dir/:/var/lib/scorumd scorum/testnet:0.0.9.1685c6e
+```
+5. Check log files
+```bash
+tail -f ~/scorumd/logs/current
 ```
 
 ### With precompiled binaries (Ubuntu 16.04)
