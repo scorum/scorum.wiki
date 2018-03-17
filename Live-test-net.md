@@ -20,8 +20,10 @@ tar -xf scorumd_0.0.9_1685c6e.tar.gz
 ```ini
 witness-name = "your_user_name"
 private-key = YOURPRIVATEKEY
-seed-node = node1-testnet.scorum.com:2001
-seed-node = node2-testnet.scorum.com:2001
+seed-node = seed1-testnet.scorum.com:2001
+seed-node = seed1-testnet.scorum.com:2002
+seed-node = seed1-testnet.scorum.com:2003
+seed-node = seed1-testnet.scorum.com:2004
 ```
 ### Compiling binaries
 1. Checkout and build scorumd
