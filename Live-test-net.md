@@ -30,6 +30,9 @@ seed-node = seed1-testnet.scorum.com:2004
 
 # setup rpc endpoint
 rpc-endpoint = 0.0.0.0:8090
+
+# enable stale production
+enable-stale-production = true
 ```
 ### Compiling binaries
 1. Checkout and build scorumd
