@@ -113,23 +113,17 @@ witness = "sheldon"
 # WIF PRIVATE KEY to be used by one or more witnesses or miners
 private-key = 5Je3d73qa1qoc854D8htGJPC2JvtQu4Zq6cGAuAwV6o6pCZHrKH
 
-# declare an appender named "stderr" that writes messages to the console
-[log.console_appender.stderr]
-stream=std_error
+# Console appender definition json: {"appender", "stream"}
+log-console-appender = {"appender":"stderr","stream":"std_error"}
 
-# declare an appender named "p2p" that writes messages to p2p.log
-[log.file_appender.p2p]
-filename=logs/p2p/p2p.log
-# filename can be absolute or relative to this config file
+# File appender definition json:  {"appender", "file"}
+log-file-appender = {"appender":"p2p","file":"logs/p2p.log","rotation_interval_minutes":"60", "rotation_limit_hours":"720"}
+log-file-appender = {"appender":"rpc","file":"logs/rpc.log","rotation_interval_minutes":"60", "rotation_limit_hours":"720"}
 
-# route any messages logged to the default logger to the "stderr" logger we
-# declared above, if they are info level are higher
-[logger.default]
-level=debug
-appenders=stderr
+# Logger definition json: {"name", "level", "appender"}
+log-logger = {"name":"default","level":"info","appender":"stderr"}
 
-# route messages sent to the "p2p" logger to the p2p appender declared above
-[logger.p2p]
-level=info
-appenders=p2p
+log-logger = {"name":"p2p","level":"info","appender":"p2p"}
+
+log-logger = {"name":"rpc","level":"info","appender":"rpc"}
 ```
