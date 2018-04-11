@@ -19,3 +19,7 @@
 >> list_my_accounts
 ``` 
 With this command you will get a list of all accounts linked with the wallet.
+6. Get `help`
+```
+>> help
+```
