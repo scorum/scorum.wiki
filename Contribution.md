@@ -7,7 +7,7 @@ cd {SRC_ROOT_DIR}/autoscorum
 ```
 3. Run tests:
 ```bash
-./runner.sh --image={IMAGE} --use-local-image {py_test_args_if_nedded}
+./runner.sh --image={IMAGE} --use-local-image {py_test_args_if_needed}
 ``` 
 where IMAGE is image name on your local docker storage.
 [Other ways to run](https://github.com/scorum/autoscorum/blob/develop/README.md#ways-to-run-tests)
