@@ -30,5 +30,5 @@ Parameters:
 * `props` The chain properties the witness is voting on.
 * `broadcast` true if you wish to broadcast the transaction. 
 ```
-unlocked >>> update_witness accountname "https://url-with-witness-info.com" "PUB_KEY_FROM_STEP_3" {"account_creation_fee": "0.001 SCR", "maximum_block_size": 131072} true
+unlocked >>> update_witness accountname "https://url-with-witness-info.com" "PUB_KEY_FROM_STEP_3" {"account_creation_fee": "0.100000000 SCR", "maximum_block_size": 131072} true
 ```
