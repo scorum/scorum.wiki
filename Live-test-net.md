@@ -17,7 +17,7 @@ private-key = YOURPRIVATEKEY
 ```
 4. Run docker container
 ```bash
-docker run -d -t -i -v ~/scorumd/:/var/lib/scorumd scorum/testnet:0.0.9.1685c6e
+docker run -d -t -i -v ~/scorumd/:/var/lib/scorumd scorum/develop:develop.a976f94
 ```
 5. Check log files
 ```bash
