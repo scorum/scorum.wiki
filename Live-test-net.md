@@ -26,10 +26,10 @@ tail -f ~/scorumd/logs/current
 
 ### With precompiled binaries (Ubuntu 16.04)
 1. Download
-[scorumd_0.0.9_1685c6e.tar.gz](https://scblockchain.blob.core.windows.net/testnet/scorumd_0.0.9_1685c6e.tar.gz)
+[scorumd_develop_a976f94.tar.gz](https://scblockchain.blob.core.windows.net/develop/scorumd_develop_a976f94.tar.gz)
 2. Extract
 ```bash
-tar -xf scorumd_0.0.9_1685c6e.tar.gz
+tar -xf scorumd_develop_a976f94.tar.gz
 ```
 3. Run
 ```bash
@@ -90,7 +90,7 @@ cd programs/scorumd
 
 ### Chain id
 ```
-2bb5598581b66ce483886e3fbe8baeeac8d94e9f8b84ac678310174d766ba9a0
+d3c1f19a4947c296446583f988c43fd1a83818fabaf3454a0020198cb361ebd2
 ```
 
 ### You could connect to your node with `cli_wallet`
