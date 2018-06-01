@@ -67,7 +67,6 @@ cmake \
 -DLOW_MEMORY_NODE=OFF \
 -DCLEAR_VOTES=OFF \
 -DSKIP_BY_TX_ID=ON \
--DBUILD_SCORUM_TESTNET=OFF \
 ..
 
 make -j$(nproc)
@@ -116,6 +115,3 @@ blockchain.scorum.com:8004
 
 ### 
 [Grab one of existent accounts](Testnet+existent+accounts)
-
-### Checksum
-2370f33bbd03a5f5c6eae2c5226295b235afc7ed348d2284d3f3a1f0d8866db7  scorumd_0.0.9_1685c6e.tar.gz
