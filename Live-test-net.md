@@ -7,8 +7,7 @@ mkdir ~/scorumd
 ```
 2. Create config.ini [example](config.ini.example)
 ```bash
-touch ~/scorumd/config.ini
-# edit config.ini with your favorite editor
+# edit ~/scorumd/config.ini with your favorite editor
 ```
 3. Set your witness information
 ```ini
