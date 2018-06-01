@@ -42,10 +42,10 @@ rpc-endpoint = 0.0.0.0:8090
 # api-user = 
 
 # Set an API to be publicly available, may be specified multiple times
-public-api = database_api login_api account_by_key_api account_history_api account_stats_api chain_stats_api
+public_api = database_api login_api network_broadcast_api raw_block_api account_by_key_api blockchain_history_api account_history_api account_statistics_api blockchain_statistics_api chain_api tags_api account_statistics_api node_monitoring_api
 
 # Plugin(s) to enable, may be specified multiple times
-enable-plugin = witness account_history account_by_key account_stats chain_stats
+plugins = witness blockchain_history account_by_key raw_block account_statistics blockchain_monitoring tags
 
 # Maximum age of head block when broadcasting tx via API
 max-block-age = 200
