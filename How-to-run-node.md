@@ -18,6 +18,7 @@ witness = "initdelegate"
 private-key = 5K8WVuHhpPSdSVtPEWbK9KTLEYLiRBVdrDt8nv3RBGL1ztCiWmD
 enable-stale-production = true
 ```
+Ensure there is 'witness' plugin in enable-plugin option
 
 Run:
 ```bash
