@@ -1,3 +1,5 @@
+## Create/update witness
+
 1. Start `cli_wallet`.
 ```
 ./cli_wallet
@@ -32,3 +34,15 @@ Parameters:
 ```
 unlocked >>> update_witness accountname "https://url-with-witness-info.com" "PUB_KEY_FROM_STEP_3" {"account_creation_fee": "0.100000000 SCR", "maximum_block_size": 131072} true
 ```
+
+## Remove witness from mining schedule
+
+If you want to update/resynch node it can take valuable time of mining schedule. To avoid mising block witness must reset own mining key.
+Login wallet (see instruction above) and set empty key `SCR1111111111111111111111111111111114T1Anm`:
+
+```
+unlocked >>> update_witness accountname "https://url-with-witness-info.com" "SCR1111111111111111111111111111111114T1Anm" {"account_creation_fee": "0.100000000 SCR", "maximum_block_size": 131072} true
+```
+It repeats all data from previous steps exclude public key. When witness will be ready to sign blocks again he(she) should restore valid key the same manner (replace empty key)
+
+
