@@ -1,4 +1,4 @@
-# How to run node
+# How to run node (in testing purpose)
 Do build with cmake in *build* folder. Than do:
 ```bash
 cd programs/scorumd
