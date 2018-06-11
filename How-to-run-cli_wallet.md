@@ -24,3 +24,7 @@ With this command you will get a list of all accounts linked with the wallet.
 ```
 >> help
 ```
+6. Get help for certain method
+```
+>> gethelp method
+```
