@@ -7,4 +7,8 @@ seed5.scorum.com:2001
 seed6.scorum.com:2001
 seed7.scorum.com:2001
 seed8.scorum.com:2001
+
+seed.scorum.blckchnd.com:2010
+seed.scorum.dgazek.tk:2001
+seed.scorum.bcnodez.com:2005
 ```
