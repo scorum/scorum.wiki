@@ -1,0 +1,4 @@
+seed1.scorum.com:2001
+seed2.scorum.com:2001
+seed3.scorum.com:2001
+seed4.scorum.com:2001
