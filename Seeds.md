@@ -1,4 +1,10 @@
+```
 seed1.scorum.com:2001
 seed2.scorum.com:2001
 seed3.scorum.com:2001
 seed4.scorum.com:2001
+seed5.scorum.com:2001
+seed6.scorum.com:2001
+seed7.scorum.com:2001
+seed8.scorum.com:2001
+```
