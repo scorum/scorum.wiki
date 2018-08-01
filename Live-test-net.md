@@ -37,8 +37,8 @@ tar -xf scorumd_0.1.1_c40e30b.tar.gz
 4. Setup your witness, stop `scorumd` process and edit `config.ini` file:
 ```ini
 # setup witness
-witness-name = "your_user_name"
-private-key = YOURPRIVATEKEY
+witness-name = "witness_name"
+private-key = BLOCKSIGNINGKEY
 
 # setup seed-nodes
 seed-node = seed1-test.scorum.com:2001
