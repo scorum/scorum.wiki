@@ -12,7 +12,7 @@ mkdir ~/scorumd
 3. Set your witness information
 ```ini
 witness-name = "your_user_name"
-private-key = YOURPRIVATEKEY
+private-key = BLOCKSIGNINGKEY
 ```
 4. Run docker container
 ```bash
