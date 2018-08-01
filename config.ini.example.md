@@ -113,17 +113,11 @@ witness = "sheldon"
 # WIF PRIVATE KEY to be used by one or more witnesses or miners
 private-key = 5Je3d73qa1qoc854D8htGJPC2JvtQu4Zq6cGAuAwV6o6pCZHrKH
 
-# Console appender definition json: {"appender", "stream"}
-log-console-appender = {"appender":"stderr","stream":"std_error"}
+log-appender = {"appender":"stderr","stream":"std_error"}
+log-appender = {"appender":"node",  "stream":"logs/node.log",  "rotation_interval_minutes":"60", "rotation_limit_hours":"96"}
+log-appender = {"appender":"rpc",   "stream":"logs/rpc.log",   "rotation_interval_minutes":"60", "rotation_limit_hours":"96"}
 
-# File appender definition json:  {"appender", "file"}
-log-file-appender = {"appender":"p2p","file":"logs/p2p.log","rotation_interval_minutes":"60", "rotation_limit_hours":"720"}
-log-file-appender = {"appender":"rpc","file":"logs/rpc.log","rotation_interval_minutes":"60", "rotation_limit_hours":"720"}
-
-# Logger definition json: {"name", "level", "appender"}
-log-logger = {"name":"default","level":"info","appender":"stderr"}
-
-log-logger = {"name":"p2p","level":"info","appender":"p2p"}
-
+log-logger = {"name":"default","level":"info","appender":"stderr, node"}
+log-logger = {"name":"p2p","level":"info","appender":"node"}
 log-logger = {"name":"rpc","level":"info","appender":"rpc"}
 ```
