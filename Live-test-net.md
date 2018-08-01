@@ -41,10 +41,9 @@ witness-name = "your_user_name"
 private-key = YOURPRIVATEKEY
 
 # setup seed-nodes
-seed-node = seed1-testnet.scorum.com:2001
-seed-node = seed1-testnet.scorum.com:2002
-seed-node = seed1-testnet.scorum.com:2003
-seed-node = seed1-testnet.scorum.com:2004
+seed-node = seed1-test.scorum.com:2001
+seed-node = seed2-test.scorum.com:2001
+
 
 # setup rpc endpoint
 rpc-endpoint = 0.0.0.0:8090
@@ -98,18 +97,13 @@ cli_wallet --server-rpc-endpoint ws://{your_doker_container_ip_address}:{rpc_por
 
 ### Seeds
 ```
-seed1-testnet.scorum.com:2001
-seed1-testnet.scorum.com:2002
-seed1-testnet.scorum.com:2003
-seed1-testnet.scorum.com:2004
+seed1-test.scorum.com:2001
+seed2-test.scorum.com:2001
 ```
 
 ### Open rpc
 ```
-blockchain.scorum.com:8001
-blockchain.scorum.com:8002
-blockchain.scorum.com:8003
-blockchain.scorum.com:8004
+test.scorum.com:8001
 ```
 
 ### 
