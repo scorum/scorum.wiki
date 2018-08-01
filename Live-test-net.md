@@ -16,7 +16,7 @@ private-key = YOURPRIVATEKEY
 ```
 4. Run docker container
 ```bash
-docker run -d -t -i -v ~/scorumd/:/var/lib/scorumd scorum/develop:develop.a976f94
+docker run -d -t -i -v ~/scorumd/:/var/lib/scorumd scorum/testnet:0.1.1.c40e30b
 ```
 5. Check log files
 ```bash
@@ -25,10 +25,10 @@ tail -f ~/scorumd/logs/current
 
 ### With precompiled binaries (Ubuntu 16.04)
 1. Download
-[scorumd_develop_a976f94.tar.gz](https://scblockchain.blob.core.windows.net/develop/scorumd_develop_a976f94.tar.gz)
+[scorumd_0.1.1_c40e30b.tar.gz](https://scblockchain.blob.core.windows.net/testnet/scorumd_0.1.1_c40e30b.tar.gz)
 2. Extract
 ```bash
-tar -xf scorumd_develop_a976f94.tar.gz
+tar -xf scorumd_0.1.1_c40e30b.tar.gz
 ```
 3. Run
 ```bash
