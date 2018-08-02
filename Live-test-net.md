@@ -63,6 +63,7 @@ cmake \
 -DLOW_MEMORY_NODE=OFF \
 -DCLEAR_VOTES=OFF \
 -DSKIP_BY_TX_ID=ON \
+-DLIVE_TESTNET=testnet \
 ..
 
 make -j$(nproc)
