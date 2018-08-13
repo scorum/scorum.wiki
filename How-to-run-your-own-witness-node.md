@@ -1,29 +1,84 @@
-## From docker image:
-1. docker pull scorum/release
-2. mkdir /home/user/nodes/mynode
-3. create /home/user/nodes/mynode/config.ini
-4. run container with cli command:
-_docker run -d -t -i -v {absolute path to config.ini parent directory}:/var/lib/scorumd -p {p2p port on host machine}:{p2p-edpoint port from config.ini} -p {rpc port on host machine}:{rpc-endpoint from config.ini} scorum/release:latest_
-### run container command example:
+### 1. Download and setup project
+There are two ways:
+* [using docker image](https://github.com/scorum/scorum/wiki/How-to:-run-node-using-docker-image)
+* [using pre-compiled binary](https://github.com/scorum/scorum/wiki/How-to:-run-node-using-scorumd-binary)
+
+### 2. Edit configuration file
+
+* specify at least one correct seed-node address (need to sync your node with existing blockchain)
+* add **witness** to **enable-plugin** field (need to produce blocks by your node)
+
+**Example of witness config file see [here](https://github.com/scorum/scorum/wiki/config.ini.witness.example)**
+
+More details about editing configuration file see [here](https://github.com/scorum/scorum/wiki/How-to:-edit-configuration-file-of-node)
+
+### 3. Synchronize your node with network
+Start your node. In logs should present rows like:
 ```
-docker run -d -t -i -v /home/user/nodes/mynode/:/var/lib/scorumd -p 10021:2001 -p 10081:8090 scorum/release:latest 
+2018-08-13T12:16:25.855407 p2p    node.cpp:3304                 send_sync_block_to_n ] Successfully pushed sync block 9995 (id:0000270b493a9a2762cfafc7b1094047b2657b75)                        (task: send_sync_block_to_node_delegate)
+2018-08-13T12:16:25.856107 p2p    node.cpp:3304                 send_sync_block_to_n ] Successfully pushed sync block 9996 (id:0000270caea8dc42952abdbc91478fe3639e0e5c)                        (task: send_sync_block_to_node_delegate)
 ```
-5. [update your account to witness](https://github.com/scorum/scorum/wiki/How-to-update-your-account-to-witness), you should use public key for private key from config.ini. You can use cli_wallet command: "update_witness"
-6. vote for your witness. You can use cli_wallet command: "vote_for_witness"
+or
+```
+2018-08-13T12:16:25.857437 th_a   application.cpp:574           handle_block         ] Syncing Blockchain --- Got block: #10000 time: 2018-03-23T23:57:03                       (task: invoke handle_block)
+```
 
+Wait until in logs will appear something like:
+```
+2018-08-13T14:27:27.118801 th_a   application.cpp:603           handle_block         ] Got 1 transactions on block 4049072 by abolinbsu -- latency: 118 ms			(task: invoke handle_block)
+2018-08-13T14:27:30.124238 th_a   application.cpp:603           handle_block         ] Got 0 transactions on block 4049073 by andrew -- latency: 124 ms			(task: invoke handle_block)
+```
 
-### [example config.ini](https://github.com/scorum/scorum/wiki/config.ini.example) 
+### 4. Update your account to witness account
 
-**important parts in config.ini:**
-* at least one correct seed-node address (need to sync your node with existing blockchain)
-* **witness** in **enable-plugin** field (need to produce blocks by your node)
-* correct signing private key in **private-key** field (need to produce blocks by your node)
-* correct witness account name in **witness** field (need to produce blocks by your node)
+* Connect using `cli_wallet` to your running node. By default is
+```bash
+./cli_wallet -s ws://localhost:8090
+```
+* next step do if you are running cli_wallet first time
+```
+new >>> set_password ANY_PASSWORD_YOU_WANT
+```
 
+* then
+```
+locked >>> unlock PASSWORD_YOU_HAVE_SET
+```
+* generate new keys for signig blocks
+```
+unlocked >>>  suggest_brain_key
+# output like:
+{
+  "brain_priv_key": "STYLING JUICILY PARMAK CLIMA MOAN JASMONE ACTIN PENTIT BLACKIT CULTURE FEER BOHEA PERACID TURDINE LORDLY ULE",
+  "wif_priv_key": "5KDpEALUMGCcbX68u8VubX7kssKr1V9VFDtUgeWVqdJx26ddAAx",
+  "pub_key": "SCR5Y7q28pQfTKEYKGub2uGFw33wCo3aSK67Y2cSpvYeB9otcH714"
+}
+# save those keys, they will be used in next steps
+```
+* update your account to witness using `update_witness`
+```
+unlocked >>> update_witness "ACCOUNTNAME" "URL" "PUB_KEY" {"account_creation_fee": "0.100000000 SCR", "maximum_block_size": 131072} true
+# here replace 
+# ACOUNTNAME with your account name
+# URL with any url/text you want (your account name, your website, etc.)
+# PUB_KEY with pub_key generated in previous step
+```
+* now you could close `cli_wallet` using `Ctrl+D`.
 
-## From pre-compiled binaries:
-1. mkdir /home/user/nodes/mynode
-2. create /home/user/nodes/mynode/config.ini same as in example, but with your account name in **witness** and your private signing key in **private-key**
-3. ./scorumd --config-file /home/user/nodes/mynode/config.ini
-4. [update your account to witness](https://github.com/scorum/scorum/wiki/How-to-update-your-account-to-witness), you should use public key for private key from config.ini. You can use cli_wallet command: "update_witness"
-5. vote for your witness. You can use cli_wallet command: "vote_for_witness"
+### 5. Add witness credentials to node config
+
+* **Stop your node**
+* To config file add your account name and `wif_priv_key` generated in 4. step. Example:
+```
+witness = "my_account_name"
+private-key = 5KDpEALUMGCcbX68u8VubX7kssKr1V9VFDtUgeWVqdJx26ddAAx
+```
+* Start again your node
+
+### 6. vote for your witness
+
+* Again run `cli_wallet` and vote for your own account to became witness
+```
+unlocked >>> vote_for_witness ACCOUNTNAME ACCOUNTNAME true true
+# replace ACCOUNTNAME with your account name
+```
