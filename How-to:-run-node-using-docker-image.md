@@ -4,9 +4,9 @@
 ```
 If you will have some troubles with installing `docker` see [this guide](https://askubuntu.com/questions/938700/how-do-i-install-docker-on-ubuntu-16-04-lts)
 
-### 2. Dodwnload docker image
+### 2. Download docker image
 ```
-~$ docker pull scorum/release:lastest
+~$ docker pull scorum/release:latest
 ```
 There is possibility that there could be problems using `latest` tag version. Then use the newest record from scorum [image versions](https://hub.docker.com/r/scorum/release/tags/). E.g. command will look like
 ```
@@ -28,7 +28,7 @@ where:
 
 Example of docker run command:
 ```
-~$ docker run -d -t -i -v /home/user/nodes/mynode:/var/lib/scorumd -p 2001:2001 -p 8001:8090 scorum/release:0.1.1.d671c68
+~$ docker run -d -t -i --name test_node -v /home/user/nodes/mynode:/var/lib/scorumd -p 2001:2001 -p 8001:8090 scorum/release:0.1.1.d671c68
 ```
 
 ### 4. Check running node
@@ -54,3 +54,7 @@ You should see similar log:
 2018-08-13T09:30:00.047617 th_a   main.cpp:168                  main                 ] starting plugins
 2018-08-13T09:30:00.053486 th_a   main.cpp:172                  operator()           ] Started node on a chain with 0 blocks.
 ```
+
+### 5. Next actions
+* synchronize your node with other nodes in network
+* update your node to witness node
