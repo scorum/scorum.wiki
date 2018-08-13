@@ -73,7 +73,7 @@ private-key = 5KDpEALUMGCcbX68u8VubX7kssKr1V9VFDtUgeWVqdJx26ddAAx
 ```
 * Start again your node
 
-### 6. vote for your witness
+### 6. Vote for your witness
 
 * Again run `cli_wallet` and vote for your own account to became witness
 ```
@@ -87,5 +87,5 @@ If you want to update/resync node it can take valuable time of mining schedule. 
 unlocked >>> update_witness ACCOUNTNAME "URL" "SCR1111111111111111111111111111111114T1Anm" {"account_creation_fee": "0.100000000 SCR", "maximum_block_size": 131072} true
 ```
 
-To became witness again we recommend repeat steps 4. and 5. If you want to use old `PUB_KEY` then only `update_witness` command execution will be enough.
+To became witness again we recommend repeat steps 4. and 5. If you want to use old `PUB_KEY` then just `update_witness` command execution will be enough.
 
