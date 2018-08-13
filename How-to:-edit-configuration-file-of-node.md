@@ -60,6 +60,10 @@ log-appender = {"appender":"node",  "stream":"logs/node.log",  "rotation_interva
 log-appender = {"appender":"rpc",   "stream":"logs/rpc.log",   "rotation_interval_minutes":"60", "rotation_limit_hours":"96"}
 log-logger = {"name":"default","level":"info","appender":"stderr, node, remote"}
 log-logger = {"name":"p2p","level":"info","appender":"node, remote"}
-log-logger = {"name":"rpc","level":"info","appender":"rpc, remote"}
-                                                                     
+log-logger = {"name":"rpc","level":"info","appender":"rpc, remote"}                                                                  
 ```
+
+### 8. Other parameters
+
+* `genesis-json` - Base genesis file. If you want to start your own network you could specify here file with genesis accounts and chain state.
+* `enable-stale-production` - *WARNING!* Your node will start producing blocks regardless of current time and schedule. Set `true` only if you want to test/start separated network. Default is `false`.
