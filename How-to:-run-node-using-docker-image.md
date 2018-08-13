@@ -15,16 +15,16 @@ There is possibility that there could be problems using `latest` tag version. Th
 
 ### 3. Run docker image
 ```
-~$ docker run -d -t -i --name {image_name} -v {path_to_mount_dir}:/var/lib/scorumd -p {peer_port}:{image_peer_port} -p {rpc_port}:{image_peer_port} {docker_image}
+~$ docker run -d -t -i --name {local_image_name} -v {path_to_mount_dir}:/var/lib/scorumd -p {peer_port}:{image_peer_port} -p {rpc_port}:{image_peer_port} {docker_hub_image}
 ```
 where:
-* `image_name` is name of docker image to use on your machine. For example `test_node`. Parameter could be skipped.
+* `local_image_name` is name of docker image to use on your machine. For example `test_node`. Parameter could be skipped.
 * `path_to_mount_dir` - any directory you will prefer. You should have read+write access to it. In that folder by default will be placed database (_blockchain_ dir), log files (_logs_ dir), p2p config files (_p2p_ dir) and default config file ([config.ini](https://github.com/scorum/scorum/wiki/config.ini.example/_edit)).
 * `peer_port` is port number opened on your machine for peers from the network.
 * `image_peer_port` is `p2p-endpoint` port specified in _config.ini_. This port is used inside docker image. Default is `2001`.
 * `rpc_port` is port number opened on your machine for [clients|(https://github.com/scorum/scorum/wiki/How-to-run-cli_wallet)] from the network.
 * `image_peer_port` is `rpc-endpoint` port specified in _config.ini_. This port is used inside docker image. Default is `8090`.
-* `docker_image` is name of docker image: `scorum/release:latest`, `scorum/release:0.1.1.d671c68` or other.
+* `docker_hub_image` is name of docker image on [docker hub](https://hub.docker.com): `scorum/release:latest`, `scorum/release:0.1.1.d671c68` or other.
 
 Example of docker run command:
 ```
