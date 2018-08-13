@@ -19,7 +19,7 @@ There is possibility that there could be problems using `latest` tag version. Th
 ```
 where:
 * `local_image_name` is name of docker image to use on your machine. For example `test_node`. Parameter could be skipped.
-* `path_to_mount_dir` - any directory you will prefer. You should have read+write access to it. In that folder by default will be placed database (_blockchain_ dir), log files (_logs_ dir), p2p config files (_p2p_ dir) and default config file ([config.ini](https://github.com/scorum/scorum/wiki/config.ini.example/_edit)).
+* `path_to_mount_dir` - any directory you will prefer. You should have read+write access to it. In that folder by default will be placed database (_blockchain_ dir), log files (_logs_ dir), p2p config files (_p2p_ dir) and default config file ([config.ini](https://github.com/scorum/scorum/wiki/config.ini.example)).
 * `peer_port` is port number opened on your machine for peers from the network.
 * `image_peer_port` is `p2p-endpoint` port specified in _config.ini_. This port is used inside docker image. Default is `2001`.
 * `rpc_port` is port number opened on your machine for [clients|(https://github.com/scorum/scorum/wiki/How-to-run-cli_wallet)] from the network.
