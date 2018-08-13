@@ -38,22 +38,13 @@ Wait until in logs will appear something like:
 
 ### 4. Update your account to witness account
 
-* Connect using `cli_wallet` to your running node. By default is
+* Using [cli_wallet](https://github.com/scorum/scorum/wiki/How-to-run-cli_wallet) connect to your running node. By default is
 ```bash
 ./cli_wallet -s ws://localhost:8090
 ```
-* next step do if you are running cli_wallet first time
-```
-new >>> set_password ANY_PASSWORD_YOU_WANT
-```
-
-* then
-```
-locked >>> unlock PASSWORD_YOU_HAVE_SET
-```
 * generate new keys for signig blocks
 ```
-unlocked >>>  suggest_brain_key
+unlocked >>> suggest_brain_key
 # output like:
 {
   "brain_priv_key": "STYLING JUICILY PARMAK CLIMA MOAN JASMONE ACTIN PENTIT BLACKIT CULTURE FEER BOHEA PERACID TURDINE LORDLY ULE",
@@ -72,10 +63,10 @@ unlocked >>> update_witness "ACCOUNTNAME" "URL" "PUB_KEY" {"account_creation_fee
 ```
 * now you could close `cli_wallet` using `Ctrl+D`.
 
-### 5. Add witness credentials to node config
+### 5. Add witness credentials to node config file
 
 * **Stop your node**
-* To config file add your account name and `wif_priv_key` generated in 4. step. Example:
+* Add your account name and `wif_priv_key` generated in 4. step to config file . Example:
 ```
 witness = "my_account_name"
 private-key = 5KDpEALUMGCcbX68u8VubX7kssKr1V9VFDtUgeWVqdJx26ddAAx
