@@ -1,4 +1,5 @@
 0. Locate `cli_wallet`
+* Download it together with `scorumd` binary [azure blob link](https://scblockchain.blob.core.windows.net/release/scorumd_0.1.1_d671c68.tar.gz)
 * If you are [using docker image](https://github.com/scorum/scorum/wiki/How-to:-run-node-using-docker-image) then execute in terminal next command (when your node is running):
 ```bash
 docker cp {local_image_name}:/usr/local/scorumd-default/bin/cli_wallet .
