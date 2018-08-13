@@ -50,17 +50,16 @@ Operations balcklist/whitelist:
 * `history-blacklist-ops` - Defines a list of operations which will be explicitly ignored.
 
 ### 7. Logging parameters
-* `log-console-appender`
-* `log-file-appender`
+* `log-appender`
 * `log-logger`
 
 Example:
 ```ini
-log-console-appender = {"appender":"stderr","stream":"std_error"}
-log-file-appender = {"appender":"node","file":"logs/node.log","rotation_interval_minutes":"60", "rotation_limit_hours":"96"}
-log-file-appender = {"appender":"rpc","file":"logs/rpc.log","rotation_interval_minutes":"60", "rotation_limit_hours":"96"}
-log-logger = {"name":"default","level":"info","appender":"stderr"}
-log-logger = {"name":"default","level":"info","appender":"node"}
-log-logger = {"name":"p2p","level":"info","appender":"node"}
-log-logger = {"name":"rpc","level":"info","appender":"rpc"}
+log-appender = {"appender":"stderr","stream":"std_error"}
+log-appender = {"appender":"node",  "stream":"logs/node.log",  "rotation_interval_minutes":"60", "rotation_limit_hours":"96"}
+log-appender = {"appender":"rpc",   "stream":"logs/rpc.log",   "rotation_interval_minutes":"60", "rotation_limit_hours":"96"}
+log-logger = {"name":"default","level":"info","appender":"stderr, node, remote"}
+log-logger = {"name":"p2p","level":"info","appender":"node, remote"}
+log-logger = {"name":"rpc","level":"info","appender":"rpc, remote"}
+                                                                     
 ```
