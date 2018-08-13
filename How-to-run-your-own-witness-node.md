@@ -6,7 +6,14 @@ There are two ways:
 ### 2. Edit configuration file
 
 * specify at least one correct seed-node address (need to sync your node with existing blockchain)
+```
+seed-node = seed1.scorum.com
+seed-node = seed2.scorum.com
+```
 * add **witness** to **enable-plugin** field (need to produce blocks by your node)
+```
+enable-plugin = witness
+```
 
 **Example of witness config file see [here](https://github.com/scorum/scorum/wiki/config.ini.witness.example)**
 
