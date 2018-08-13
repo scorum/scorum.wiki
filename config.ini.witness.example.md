@@ -115,10 +115,10 @@ enable-stale-production = false
 required-participation = false
 
 # name of witness controlled by this node (e.g. initwitness )
-witness = "account_name_example"
+# witness = "account_name_example"
 
 # WIF PRIVATE KEY to be used by one or more witnesses or miners
-private-key = PUB_SIGNING_KEY_EXAMPLE
+# private-key = PUB_SIGNING_KEY_EXAMPLE
 
 # Console appender definition json: {"appender", "stream"}
 log-appender = {"appender":"stderr","stream":"std_error"}
