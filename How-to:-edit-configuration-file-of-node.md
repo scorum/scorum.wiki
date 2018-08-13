@@ -7,7 +7,7 @@ After clear start of node there is generated [default config](https://github.com
 Some parameters in config file could be specified multiple times. In such cases there are comments
 
 ### 1. Network parameters
-* `p2p-endpoint` - peer port. Required in most cases: if you want to syncronize your node with node or run witness node
+* `p2p-endpoint` - peer port. Required in most cases: if you want to syncronize your node with network or run witness node
 * `seed-node` - address of seed nodes to synchronize with. [List of seed nodes](https://github.com/scorum/scorum/wiki/Seeds)
 * `rpc-endpoint` - client port. Could be not specified if you are planning to use your node only as seed node. Should be oppened to connect with [cli_wallet](https://github.com/scorum/scorum/wiki/How-to-run-cli_wallet)
 
@@ -18,7 +18,13 @@ Some parameters in config file could be specified multiple times. In such cases 
 
 ### 3. Plugins & APIs
 * `public-api` - list of public APIs to request using `curl` or `cli_wallet`.
+```
+database_api login_api account_by_key_api blockchain_history_api account_history_api account_statistic_api blockchain_statistics_api tags_api
+```
 * `enable-plugin` - list of plugins to enable.
+```
+blockchain_history account_by_key account_statistics blockchain_monitoring witness tags
+```
 
 ### 4. Witness parameters
 To enable witness should be specified **witness** plugin in `enable-plugin` parameter.
@@ -49,7 +55,7 @@ Operations balcklist/whitelist:
 * `log-logger`
 
 Example:
-```
+```ini
 log-console-appender = {"appender":"stderr","stream":"std_error"}
 log-file-appender = {"appender":"node","file":"logs/node.log","rotation_interval_minutes":"60", "rotation_limit_hours":"96"}
 log-file-appender = {"appender":"rpc","file":"logs/rpc.log","rotation_interval_minutes":"60", "rotation_limit_hours":"96"}
