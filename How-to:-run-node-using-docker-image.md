@@ -62,6 +62,6 @@ You should see similar log:
 ```
 
 ### 6. Next steps
-* custom configuration of node
+* [custom configuration of node](https://github.com/scorum/scorum/wiki/How-to:-edit-configuration-file-of-node)
 * synchronize your node with other nodes in network
-* update your node to witness node
+* [update your node to witness node](https://github.com/scorum/scorum/wiki/How-to-run-your-own-witness-node)
