@@ -29,3 +29,11 @@ Example of docker run command:
 ```
 ~$ docker run -d -t -i -v /home/user/nodes/mynode:/var/lib/scorumd -p 2001:2001 -p 8001:8090 scorum/release:0.1.1.d671c68
 ```
+
+### 4. Check running node
+Execute `docker ps`, you should see smth like:
+```
+CONTAINER ID        IMAGE                          COMMAND                  CREATED             STATUS           PORTS                                           NAMES
+887c4e22bc75        scorum/release:0.1.1.d671c68   "/bin/bash /usr/lo..."   6 days ago          Up 6 days        0.0.0.0:2001:2001/tcp, 0.0.0.0:8001->8090/tcp   test_node
+
+```
