@@ -1,4 +1,5 @@
 * [How to run node](How+to+run+node)
+* [How to run your own witness node](How-to-run-your-own-witness-node)
 * [How to run cli_wallet](How+to+run+cli_wallet)
 * [How to generate key](How+to+generate+key)
 * [How to do atomicswap](How+to+do+atomicswap)
