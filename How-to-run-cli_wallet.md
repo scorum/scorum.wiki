@@ -1,5 +1,5 @@
 0. Locate `cli_wallet`
-* If you are [using docker image]() then in terminal when your node is running execute
+* If you are [using docker image](https://github.com/scorum/scorum/wiki/How-to:-run-node-using-docker-image) then execute in terminal next command (when your node is running):
 ```bash
 docker cp {local_image_name}:/usr/local/scorumd-default/bin/cli_wallet .
 ```
