@@ -1,3 +1,12 @@
+0. Locate `cli_wallet`
+* If you are [using docker image]() then in terminal when your node is running execute
+```bash
+docker cp {local_image_name}:/usr/local/scorumd-default/bin/cli_wallet .
+```
+* If you are [using source code of scorum project](https://github.com/scorum/scorum/wiki/How-to:-run-node-using-scorumd-binary) then you could find `cli_wallet` in build folder:
+```bash
+cp build/programs/cli_wallet .
+```
 1. Start `cli_wallet`.
 ```
 ./cli_wallet
