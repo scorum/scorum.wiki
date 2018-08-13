@@ -1,6 +1,7 @@
 * [How to run node using docker image](https://github.com/scorum/scorum/wiki/How-to:-run-node-using-docker-image)
 * [How to run node using scorumd binary](https://github.com/scorum/scorum/wiki/How-to:-run-node-using-scorumd-binary)
 * [How to run your own witness node](How-to-run-your-own-witness-node)
+* [How to edit configuration file of node](https://github.com/scorum/scorum/wiki/How-to:-edit-configuration-file-of-node)
 * [How to run cli_wallet](How+to+run+cli_wallet)
 * [How to generate key](How+to+generate+key)
 * [How to do atomicswap](How+to+do+atomicswap)
