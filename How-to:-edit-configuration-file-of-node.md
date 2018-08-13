@@ -21,9 +21,40 @@ Some parameters in config file could be specified multiple times. In such cases 
 * `enable-plugin` - list of plugins to enable.
 
 ### 4. Witness parameters
+To enable witness should be specified **witness** plugin in `enable-plugin` parameter.
 * `witness` - name of account to be witness.
 * `private-key` - WIF PRIVATE KEY to be used by one or more witnesses or miners.
 
-### 5. Statistics parameters
+### 5. Replay and resync modes
+* `replay-blockchain` - Delete shared memory files and restore database from saved index file (e.g. locally, without connection to network). Defailt is `false`
+* `resync-blockchain`- Delete shared memoty files and sync nodes with network.
 
-### 6. Logging parameters
+### 6. Statistics and history parameters
+To enable account statistics should be specified **account_statistics** plugin in `enable-plugin` parameter.
+* `account-stats-bucket-size`
+* `account-stats-history-per-bucket`
+* `account-stats-tracked-accounts`
+
+To enable blockchain statistics should be specified **blockchain_monitoring** plugin in `enable-plugin` parameter.
+* `chain-stats-bucket-size`
+* `chain-stats-history-per-bucket`
+
+Operations balcklist/whitelist:
+* `history-whitelist-ops` - Defines a list of operations which will be explicitly logged.
+* `history-blacklist-ops` - Defines a list of operations which will be explicitly ignored.
+
+### 7. Logging parameters
+* `log-console-appender`
+* `log-file-appender`
+* `log-logger`
+
+Example:
+```
+log-console-appender = {"appender":"stderr","stream":"std_error"}
+log-file-appender = {"appender":"node","file":"logs/node.log","rotation_interval_minutes":"60", "rotation_limit_hours":"96"}
+log-file-appender = {"appender":"rpc","file":"logs/rpc.log","rotation_interval_minutes":"60", "rotation_limit_hours":"96"}
+log-logger = {"name":"default","level":"info","appender":"stderr"}
+log-logger = {"name":"default","level":"info","appender":"node"}
+log-logger = {"name":"p2p","level":"info","appender":"node"}
+log-logger = {"name":"rpc","level":"info","appender":"rpc"}
+```
