@@ -80,3 +80,10 @@ private-key = 5KDpEALUMGCcbX68u8VubX7kssKr1V9VFDtUgeWVqdJx26ddAAx
 unlocked >>> vote_for_witness ACCOUNTNAME ACCOUNTNAME true true
 # replace ACCOUNTNAME with your account name
 ```
+
+### X. Remove witness from mining schedule
+If you want to update/resynch node it can take valuable time of mining schedule. To avoid mising block witness must reset own mining key. Login with `cli_wallet` (see instruction above) and set empty key `SCR1111111111111111111111111111111114T1Anm`:
+```
+unlocked >>> update_witness ACCOUNTNAME "URL" "SCR1111111111111111111111111111111114T1Anm" {"account_creation_fee": "0.100000000 SCR", "maximum_block_size": 131072} true
+```
+
