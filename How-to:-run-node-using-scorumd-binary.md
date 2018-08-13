@@ -1,11 +1,11 @@
 ### Get binaries
 * Download binaries from [azure blob](https://scblockchain.blob.core.windows.net/release/scorumd_0.1.1_d671c68.tar.gz)
-* Clone & build project
+* Or clone & build project
 ```bash
 ~$ git clone https://github.com/scorum/scorum.git
 ~$ cd scorum; mkdir build; cd build; cmake ..; cd ..
 ```
-Additional information for building look [here](https://github.com/scorum/scorum/blob/develop/doc/building.md)
+Additional information for building see [here](https://github.com/scorum/scorum/blob/develop/doc/building.md)
 
 ### 2. Prepare configuration file
 You could copy [this config example](https://github.com/scorum/scorum/wiki/config.ini.example)
