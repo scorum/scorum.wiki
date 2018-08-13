@@ -31,13 +31,12 @@ Example of docker run command:
 ~$ docker run -d -t -i --name test_node -v /home/user/nodes/mynode:/var/lib/scorumd -p 2001:2001 -p 8001:8090 scorum/release:0.1.1.d671c68
 ```
 
-### 4. Run FULL node using docker image
-Example of docker run command:
+Run FULL node exemple:
 ```bash
-~$ docker run -d -t -i --name test_node -e node="FULL" -v /home/user/nodes/mynode:/var/lib/scorumd -p 2001:2001 -p 8001:8090 scorum/release:0.1.1.d671c68
+~$ docker run -d -t -i --name test_node -e NODE="full" -v /home/user/nodes/mynode:/var/lib/scorumd -p 2001:2001 -p 8001:8090 scorum/release:0.1.1.d671c68
 ```
 
-### 5. Check running node
+### 4. Check running node
 Execute `docker ps` command. You should see something like:
 ```
 CONTAINER ID        IMAGE                          COMMAND                  CREATED             STATUS           PORTS                                           NAMES
@@ -61,7 +60,7 @@ You should see similar log:
 2018-08-13T09:30:00.053486 th_a   main.cpp:172                  operator()           ] Started node on a chain with 0 blocks.
 ```
 
-### 6. Next steps
+### 5. Next steps
 * [custom configuration of node](https://github.com/scorum/scorum/wiki/How-to:-edit-configuration-file-of-node)
 * synchronize your node with other nodes in network
 * [update your node to witness node](https://github.com/scorum/scorum/wiki/How-to-run-your-own-witness-node)
