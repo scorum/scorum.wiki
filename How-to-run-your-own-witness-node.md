@@ -12,7 +12,7 @@ docker run -d -t -i -v /home/user/nodes/mynode/:/var/lib/scorumd -p 10021:2001 -
 6. vote for your witness. You can use cli_wallet command: "vote_for_witness"
 
 
-### [example config.ini](https://github.com/scorum/scorum/wiki/config.ini.example/_edit) 
+### [example config.ini](https://github.com/scorum/scorum/wiki/config.ini.example) 
 
 **important parts in config.ini:**
 * at least one correct seed-node address (need to sync your node with existing blockchain)
