@@ -3,8 +3,11 @@ By default config file is located in
 * `witness_node_data_dir` folder if you are running node from `scorumd` binary
 * in mounted directory you have specified executing `docker run` command
 
-After clear start of node there is generated [default config](https://github.com/scorum/scorum/wiki/config.ini.example/).
 Some parameters in config file could be specified multiple times. In such cases there are comments
+
+Config templates:
+* [default config](https://github.com/scorum/scorum/wiki/config.ini.example/)
+* [witness config](https://github.com/scorum/scorum/wiki/config.ini.witness.example/)
 
 ### 1. Network parameters
 * `p2p-endpoint` - peer port. Required in most cases: if you want to syncronize your node with network or run witness node
@@ -16,22 +19,35 @@ Some parameters in config file could be specified multiple times. In such cases 
 * `shared-file-dir` - Directory where database (shared memory file) is located. Relative values depends on `data-dir` value. Default value is `blockhain`, default path is `witness_node_data_dir/blockchain`
 * `shared-file-size` - Maximum size of database file. *WARNING* if specified value is lesser than expected amount then node will crash after reaching limit. Parameter could be updated with bigger value without node resync. Default value is `20G`. Value to run FULL node `130G`.
 
-### 3. Plugins & APIs
-* `public-api` - list of public APIs to request using `curl` or `cli_wallet`.
-```
-database_api login_api account_by_key_api blockchain_history_api account_history_api account_statistic_api blockchain_statistics_api tags_api
-```
-* `enable-plugin` - list of plugins to enable.
-```
-blockchain_history account_by_key account_statistics blockchain_monitoring witness tags
-```
+### 3. Plugins & APIs parameters
+
+**`public-api`** - list of public APIs to listen `curl` or `cli_wallet` requests.
+* `database_api` - do not require any plugin
+* `login_api` - do not require any plugin
+* `account_by_key_api` - require _account_by_key_ plugin
+* `blockchain_history_api` - require _blockhain_hisory_ plugin
+* `account_history_api` - require _blockhain_hisory_ plugin
+* `account_statistic_api` - require _account_statistics_ plugin
+* `blockchain_statistics_api`  - require _blockhain_monitoring_ plugin
+* `node_monitoring_api`  - require _blockhain_monitoring_ plugin
+* `tags_api` - require _tags_ plugin
+
+**`enable-plugin`** - list of plugins to enable.
+* `blockchain_history` - provides blockchain_history_api_ and _account_history_api_
+* `account_by_key` - provides _account_by_key_api_
+* `account_statistics` - provides _account_statistics_api_
+* `blockchain_monitoring` provides _blockchain_statistics_api_ and _node_monitoring_api_
+* `witness` - do not provide any API
+* `tags` - provides _tags_api_
+
+**WARNING** - any addition/removing of plugins in config will force your node to enable **replay/resync** modes
 
 ### 4. Witness parameters
 To enable witness should be specified **witness** plugin in `enable-plugin` parameter.
 * `witness` - name of account to be witness.
 * `private-key` - WIF PRIVATE KEY to be used by one or more witnesses or miners.
 
-### 5. Replay and resync modes
+### 5. Replay and resync parameters
 * `replay-blockchain` - Delete shared memory files and restore database from saved index file (e.g. locally, without connection to network). Defailt is `false`
 * `resync-blockchain`- Delete shared memoty files and sync nodes with network.
 
