@@ -22,7 +22,7 @@ where:
 * `path_to_mount_dir` - any directory you will prefer. You should have read+write access to it. In that folder by default will be placed database (_blockchain_ dir), log files (_logs_ dir), p2p config files (_p2p_ dir) and default config file ([config.ini](https://github.com/scorum/scorum/wiki/config.ini.example)).
 * `peer_port` is port number opened on your machine for peers from the network.
 * `image_peer_port` is `p2p-endpoint` port specified in _config.ini_. This port is used inside docker image. Default is `2001`.
-* `rpc_port` is port number opened on your machine for [clients|(https://github.com/scorum/scorum/wiki/How-to-run-cli_wallet)] from the network.
+* `rpc_port` is port number opened on your machine for [clients](https://github.com/scorum/scorum/wiki/How-to-run-cli_wallet) from the network.
 * `image_peer_port` is `rpc-endpoint` port specified in _config.ini_. This port is used inside docker image. Default is `8090`.
 * `docker_hub_image` is name of docker image on [docker hub](https://hub.docker.com): `scorum/release:latest`, `scorum/release:0.1.1.d671c68` or other.
 
@@ -39,8 +39,8 @@ Run FULL node exemple:
 ### 4. Check running node
 Execute `docker ps` command. You should see something like:
 ```
-CONTAINER ID        IMAGE                          COMMAND                  CREATED             STATUS           PORTS                                           NAMES
-887c4e22bc75        scorum/release:0.1.1.d671c68   "/bin/bash /usr/lo..."   6 days ago          Up 6 days        0.0.0.0:2001:2001/tcp, 0.0.0.0:8001->8090/tcp   test_node
+CONTAINER ID        IMAGE                          COMMAND                  CREATED             STATUS           PORTS                                            NAMES
+887c4e22bc75        scorum/release:0.1.1.d671c68   "/bin/bash /usr/lo..."   6 days ago          Up 6 days        0.0.0.0:2001->2001/tcp, 0.0.0.0:8001->8090/tcp   test_node
 
 ```
 
