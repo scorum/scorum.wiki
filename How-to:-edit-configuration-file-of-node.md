@@ -76,7 +76,7 @@ To enable witness should be specified **witness** plugin in `enable-plugin` para
 ```
 witness = "my_account"
 ```
-* `private-key` - WIF PRIVATE KEY to be used by one or more witnesses or miners.
+* `private-key` - private key you get after [updating your account to witness](https://github.com/scorum/scorum/wiki/How-to-run-your-own-witness-node#4-update-your-account-to-witness-account)
 ```
 private-key = 5Hv9K8woDyRzKx88egW2PwRLbcLU12JZe14oa3EWc1u2WPcAy2n
 ```
