@@ -9,7 +9,7 @@ Config templates:
 * [default config](https://github.com/scorum/scorum/wiki/config.ini.example/)
 * [witness config](https://github.com/scorum/scorum/wiki/config.ini.witness.example/)
 
-Detailed **technical documentation*** you could see [here](http://scblockchain.scorum.com/docs/release/html/index.html)
+Detailed **technical documentation** you could see [here](http://scblockchain.scorum.com/docs/release/html/index.html)
 
 ### 1. Network parameters
 * `p2p-endpoint` - peer port. Required in most cases: if you want to synchronize your node with network or run witness node
