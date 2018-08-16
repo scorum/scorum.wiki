@@ -9,8 +9,10 @@ Config templates:
 * [default config](https://github.com/scorum/scorum/wiki/config.ini.example/)
 * [witness config](https://github.com/scorum/scorum/wiki/config.ini.witness.example/)
 
+Detailed **technical documentation*** you could see [here](http://scblockchain.scorum.com/docs/release/html/index.html)
+
 ### 1. Network parameters
-* `p2p-endpoint` - peer port. Required in most cases: if you want to syncronize your node with network or run witness node
+* `p2p-endpoint` - peer port. Required in most cases: if you want to synchronize your node with network or run witness node
 ```
 p2p-endpoint = 0.0.0.0:2001
 ```
@@ -19,7 +21,7 @@ p2p-endpoint = 0.0.0.0:2001
 seed-node = seed1.scorum.com
 seed-node = seed2.scorum.com
 ```
-* `rpc-endpoint` - client port. Could be not specified if you are planning to use your node only as seed node. Should be oppened to connect with [cli_wallet](https://github.com/scorum/scorum/wiki/How-to-run-cli_wallet)
+* `rpc-endpoint` - client port. Could be not specified if you are planning to use your node only as seed node. Should be opened to connect with [cli_wallet](https://github.com/scorum/scorum/wiki/How-to-run-cli_wallet)
 ```
 rpc-endpoint = 0.0.0.0:8090
 ```
@@ -86,7 +88,7 @@ private-key = 5Hv9K8woDyRzKx88egW2PwRLbcLU12JZe14oa3EWc1u2WPcAy2n
 ```
 replay-blockchain = false
 ```
-* `resync-blockchain`- Delete shared memoty files and sync nodes with network.
+* `resync-blockchain`- Delete shared memory files and sync nodes with network.
 ```
 resync-blockchain = false
 ```
