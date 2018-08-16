@@ -46,10 +46,10 @@ rpc-endpoint = 0.0.0.0:8090
 # api-user = 
 
 # Set an API to be publicly available, may be specified multiple times
-public-api = database_api login_api network_broadcast_api
+public-api = database_api login_api node_monitoring_api chain_api
 
 # Plugin(s) to enable, may be specified multiple times
-enable-plugin = witness
+enable-plugin = witness blockchain_monitoring
 
 # Maximum age of head block when broadcasting tx via API
 max-block-age = 200
@@ -100,7 +100,7 @@ account-stats-history-per-bucket = 100
 account-stats-tracked-accounts = []
 
 # Track blockchain statistics by grouping orders into buckets of equal size measured in seconds specified as a JSON array of numbers
-chain-stats-bucket-size = [1800,3600,86400]
+chain-stats-bucket-size = []
 
 # How far back in time to track history for each bucket size, measured in the number of buckets (default: 100)
 chain-stats-history-per-bucket = 30
