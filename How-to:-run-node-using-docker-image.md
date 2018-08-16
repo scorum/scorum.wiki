@@ -3,10 +3,6 @@ Read [this docker installation guide](https://docs.docker.com/install/linux/dock
 
 ### 2. Download docker image
 ```bash
-~$ docker pull scorum/release:latest
-```
-There is possibility that there could be problems using `latest` tag version. Then use the newest record from scorum [image versions](https://hub.docker.com/r/scorum/release/tags/). E.g. command will look like
-```bash
 ~$ docker pull scorum/release:0.1.1.d671c68
 ```
 
