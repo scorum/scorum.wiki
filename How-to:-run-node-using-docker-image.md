@@ -1,8 +1,5 @@
 ### 1. Install docker
-```bash
-~$ sudo apt-get update; sudo apt-get install -y docker-engine
-```
-If you will have some troubles with installing `docker` see [this guide](https://askubuntu.com/questions/938700/how-do-i-install-docker-on-ubuntu-16-04-lts)
+Read [this docker installation guide](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-docker-ce).
 
 ### 2. Download docker image
 ```bash
