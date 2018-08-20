@@ -1,3 +1,5 @@
+### 0. [System requirements](https://github.com/scorum/scorum#system-requirements)
+
 ### 1. Install docker
 Read [this docker installation guide](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-docker-ce).
 
