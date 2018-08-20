@@ -25,7 +25,7 @@ locked>> unlock 123456
 4. Link the wallet to your account with 
 ```
 unlocked>> import_key PRIVATE_KEY
-# where PRIVATE_KEY is private key which you have got during creation of your account.
+# where PRIVATE_KEY is private key which you received during creation of your account.
 ```
 5. Check that your account is linked. 
 ```
