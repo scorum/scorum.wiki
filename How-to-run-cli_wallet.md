@@ -11,7 +11,7 @@ cp build/programs/cli_wallet .
 1. Start `cli_wallet`.
 ```
 ./cli_wallet -s ws://localhost:8090
-# where localhost:8090 is rpc-endpoint of your node (IP address : Opened rpc port)
+# where localhost:8090 is rpc-endpoint specified in config.ini of your node
 ```
 2. Use the following command to set your password. 
 ```
