@@ -52,8 +52,8 @@ Wait until in logs will appear something like:
 ```
 
 ### 4. Update your account to witness account
-
-* Using [cli_wallet](https://github.com/scorum/scorum/wiki/How-to-run-cli_wallet) connect to your running node. By default is
+* Read guide about [cli_wallet](https://github.com/scorum/scorum/wiki/How-to-run-cli_wallet) and set it up
+* Using _cli_wallet_ connect to your running node. By default is
 ```bash
 ./cli_wallet -s ws://localhost:8090
 ```
@@ -75,6 +75,51 @@ unlocked >>> update_witness "ACCOUNTNAME" "URL" "PUB_KEY" {"account_creation_fee
 # ACOUNTNAME with your account name
 # URL with any url/text you want (your account name, your website, etc.)
 # PUB_KEY with pub_key generated in previous step
+```
+* output should look like
+```
+{
+  "ref_block_num": 4241,
+  "ref_block_prefix": 3874182660,
+  "expiration": "2018-08-20T15:58:00",
+  "operations": [[
+      "witness_update",{
+        "owner": "testwitness",
+        "url": "testwitness",
+        "block_signing_key": "SCR1111111111111111111111111111111114T1Anm",
+        "proposed_chain_props": {
+          "account_creation_fee": "0.100000000 SCR",
+          "maximum_block_size": 131072
+        }
+      }
+    ]
+  ],
+  "extensions": [],
+  "signatures": [
+    "1f4d5ddbd4e51a1c233f6e4234c0277543aa149fc5551478b2509ed409b9f77183184ec5631e949d33ca5e201fa858bbfc0a414a45a4bca0407fd90e0e58aa1ac2"
+  ],
+  "transaction_id": "8957e9b0872d08d616688d0ddcfe0e17c6b71b56",
+  "block_num": 921746,
+  "transaction_num": 0
+}
+```
+* to check if your operation was successfully accepted by network do:
+```
+unlocked>> get_ops_in_block BLOCK_NUM 0
+# where BLOCK_NUM is 'block_num' filed you received as response in previous step
+# example:
+unlocked>> get_ops_in_block 921746 0
+...
+      "op": [
+        "witness_update",{
+          "owner": "testwitness",
+          "url": "testwitness",
+          "block_signing_key": "SCR1111111111111111111111111111111114T1Anm",
+          "proposed_chain_props": {
+            "account_creation_fee": "0.100000000 SCR",
+            "maximum_block_size": 131072
+          }
+...
 ```
 * now you could close `cli_wallet` using `Ctrl+D`.
 
