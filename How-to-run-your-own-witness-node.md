@@ -7,7 +7,7 @@ There are two ways:
 
 **2.a.** Use existing template config for witness node
 
-Download **[this file](https://github.com/scorum/scorum/wiki/config.ini.witness.example)** and save as/replace existing _config.ini_ in root folder of your node.
+Download [this file](https://github.com/scorum/scorum/wiki/config.ini.witness.example) and save as/replace existing _config.ini_ in root folder of your node.
 
 **2.b.** Or edit template generated on start of your node
 
@@ -31,7 +31,7 @@ enable-plugin = blockchain_monitoring witness
 ```ini
 history-blacklist-ops = active_sp_holders_reward_operation, producer_reward_operation
 ```
-* Other parameters you could edit based on your needs. More details about other parameters in configuration file you could find [here](https://github.com/scorum/scorum/wiki/How-to:-edit-configuration-file-of-node)
+* Other parameters you could edit based on your needs. More details you could find [here](https://github.com/scorum/scorum/wiki/How-to:-edit-configuration-file-of-node)
 
 ### 3. Synchronize your node with network
 Start your node. In logs should present rows like:
@@ -81,7 +81,7 @@ unlocked >>> update_witness "ACCOUNTNAME" "URL" "PUB_KEY" {"account_creation_fee
 
 * **Stop your node**
 * Add your account name and `wif_priv_key` generated in 4. step to config file . Example:
-```
+```ini
 witness = "my_account_name"
 private-key = 5KDpEALUMGCcbX68u8VubX7kssKr1V9VFDtUgeWVqdJx26ddAAx
 ```
