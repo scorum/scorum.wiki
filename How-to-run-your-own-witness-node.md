@@ -5,19 +5,33 @@ There are two ways:
 
 ### 2. Edit configuration file
 
-* specify at least one correct seed-node address (need to sync your node with existing blockchain)
-```
+**2.a.** Use existing template config for witness node
+
+Download **[this file](https://github.com/scorum/scorum/wiki/config.ini.witness.example)** and save as/replace existing _config.ini_ in root folder of your node.
+
+**2.b.** Or edit template generated on start of your node
+
+Add neccessary parameters to config file:
+* specify at least one correct seed-node address (needs to sync your node with existing blockchain)
+```ini
 seed-node = seed1.scorum.com
 seed-node = seed2.scorum.com
+seed-node = seed3.scorum.com
+seed-node = seed4.scorum.com
+seed-node = seed5.scorum.com
+seed-node = seed6.scorum.com
+seed-node = seed7.scorum.com
+seed-node = seed8.scorum.com
 ```
-* add **witness** to **enable-plugin** field (need to produce blocks by your node)
+* Leave **blockchain_monitoring**, add **witness** (needs to produce blocks by your node) and remove other plugins in **enable-plugin** field
+```ini
+enable-plugin = blockchain_monitoring witness
 ```
-enable-plugin = witness
+* Uncomment and add **active_sp_holders_reward_operation, producer_reward_operation** to history-blacklist-ops field (needs to reduce hard disk memory usage)
+```ini
+history-blacklist-ops = active_sp_holders_reward_operation, producer_reward_operation
 ```
-
-**Example of witness config file see [here](https://github.com/scorum/scorum/wiki/config.ini.witness.example)**
-
-More details about editing configuration file see [here](https://github.com/scorum/scorum/wiki/How-to:-edit-configuration-file-of-node)
+* Other parameters you could edit based on your needs. More details about other parameters in configuration file you could find [here](https://github.com/scorum/scorum/wiki/How-to:-edit-configuration-file-of-node)
 
 ### 3. Synchronize your node with network
 Start your node. In logs should present rows like:
