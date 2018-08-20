@@ -1,3 +1,4 @@
+### 0. [System requirements](https://github.com/scorum/scorum#system-requirements)
 ### 1. Download and setup project
 There are two ways:
 * [using docker image](https://github.com/scorum/scorum/wiki/How-to:-run-node-using-docker-image)
