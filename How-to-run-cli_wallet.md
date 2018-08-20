@@ -14,27 +14,33 @@ cp build/programs/cli_wallet .
 ```
 2. Use the following command to set your password. 
 ```
->> set_password yourpassword
+new>> set_password 123456
+# where 123456 - any password you want
 ```
 3. Unlock the wallet with your password 
 ```
->> unlock yourpassword
+locked>> unlock 123456
+# where 123456 - password you have set in 2. step
 ```
 4. Link the wallet to your account with 
 ```
->> import_key PRIVATE_KEY
+unlocked>> import_key PRIVATE_KEY
+# where PRIVATE_KEY is private key which you have got during creation of your account.
 ```
 5. Check that your account is linked. 
 ```
->> list_my_accounts
-``` 
-With this command you will get a list of all accounts linked with the wallet.
-
+unlocked>> list_my_accounts
+# With this command you will get a list of all accounts linked with the wallet. Looks like:
+list_my_accounts 
+test_account    0.000000000 SCR          5.000000000 SP
+----------------------------------------------------------------------------------------------------
+TOTAL           0.000000000 SCR          5.000000000 SP
+```
 6. Get `help`
 ```
->> help
+unlocked>> help
 ```
-6. Get help for certain method
+7. Get help for certain method
 ```
->> gethelp method
+unlocked>> gethelp method
 ```
