@@ -1,4 +1,5 @@
-### Get binaries
+### 0. [System requirements](https://github.com/scorum/scorum#system-requirements)
+### 1. Get binaries
 * Download binaries from [azure blob](https://scblockchain.blob.core.windows.net/release/scorumd_0.1.1_d671c68.tar.gz)
 * Or clone & build project
 ```bash
