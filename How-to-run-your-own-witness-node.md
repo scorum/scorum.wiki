@@ -79,9 +79,7 @@ unlocked >>> update_witness "ACCOUNTNAME" "URL" "PUB_KEY" {"account_creation_fee
 * output should look like
 ```
 {
-  "ref_block_num": 4241,
-  "ref_block_prefix": 3874182660,
-  "expiration": "2018-08-20T15:58:00",
+...
   "operations": [[
       "witness_update",{
         "owner": "testwitness",
@@ -91,16 +89,9 @@ unlocked >>> update_witness "ACCOUNTNAME" "URL" "PUB_KEY" {"account_creation_fee
           "account_creation_fee": "0.100000000 SCR",
           "maximum_block_size": 131072
         }
-      }
-    ]
-  ],
-  "extensions": [],
-  "signatures": [
-    "1f4d5ddbd4e51a1c233f6e4234c0277543aa149fc5551478b2509ed409b9f77183184ec5631e949d33ca5e201fa858bbfc0a414a45a4bca0407fd90e0e58aa1ac2"
-  ],
-  "transaction_id": "8957e9b0872d08d616688d0ddcfe0e17c6b71b56",
+...
   "block_num": 921746,
-  "transaction_num": 0
+...
 }
 ```
 * to check if your operation was successfully accepted by network do:
