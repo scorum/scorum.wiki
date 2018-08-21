@@ -8,6 +8,7 @@ Some parameters in config file could be specified multiple times. In such cases 
 Config templates:
 * [default config](https://github.com/scorum/scorum/wiki/config.ini.example/)
 * [witness config](https://github.com/scorum/scorum/wiki/config.ini.witness.example/)
+* [rpc config](https://github.com/scorum/scorum/wiki/config.ini.rpc.example/)
 
 ### 1. Network parameters
 * `p2p-endpoint` - peer port. Required in most cases: if you want to synchronize your node with network or run witness node
