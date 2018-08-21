@@ -1,6 +1,6 @@
 ```ini
 # Set larger shared-file-size than default
-shared-file-size = 130G
+shared-file-size = 5G
 
 # p2p-endpoint =
 p2p-endpoint = 0.0.0.0:2001
