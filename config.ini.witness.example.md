@@ -6,6 +6,7 @@ p2p-endpoint = 0.0.0.0:2001
 # p2p-max-connections = 
 
 # P2P nodes to connect to on startup (may specify multiple times)
+seed-node = seed.scorum.blckchnd.com:2010
 seed-node = seed1.scorum.com:2001
 seed-node = seed2.scorum.com:2001
 seed-node = seed3.scorum.com:2001
@@ -14,6 +15,9 @@ seed-node = seed5.scorum.com:2001
 seed-node = seed6.scorum.com:2001
 seed-node = seed7.scorum.com:2001
 seed-node = seed8.scorum.com:2001
+seed-node = seed.scorum.dgazek.tk:2001
+seed-node = seed.scorum.bcnodez.com:2005
+seed-node = seed.scorum.bangzi.info:55503
 
 # Pairs of [BLOCK_NUM,BLOCK_ID] that should be enforced as checkpoints.
 # checkpoint = 
