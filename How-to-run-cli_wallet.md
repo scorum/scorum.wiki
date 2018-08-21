@@ -21,9 +21,9 @@ new>> set_password 123456
 3. Unlock the wallet with your password 
 ```
 locked>> unlock 123456
-# where 123456 - password you have set in 2. step
+# where 123456 - password you have set in previous step
 ```
-4. Link the wallet to your account with 
+4. Link the wallet to your [account](https://wallet.scorum.com/en-us/sign-in) with 
 ```
 unlocked>> import_key PRIVATE_KEY
 # where PRIVATE_KEY is private key which you received during creation of your account.
