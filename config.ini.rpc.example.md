@@ -31,7 +31,7 @@ seed-node = seed.scorum.bangzi.info:55503
 # Location of the shared memory file. Defaults to data_dir/blockchain
 # shared-file-dir = 
 
-rpc-endpoint = 0.0.0.0:8001
+rpc-endpoint = 0.0.0.0:8090
 
 # Endpoint for TLS websocket RPC to listen on
 # rpc-tls-endpoint =
@@ -115,4 +115,11 @@ required-participation = false
 
 # WIF PRIVATE KEY to be used by one or more witnesses or miners
 
+log-appender = {"appender":"stderr","stream":"std_error"}
+log-appender = {"appender":"node",  "stream":"logs/node.log",  "rotation_interval_minutes":"60", "rotation_limit_hours":"96"}
+log-appender = {"appender":"rpc",   "stream":"logs/rpc.log",   "rotation_interval_minutes":"60", "rotation_limit_hours":"96"}
+
+log-logger = {"name":"default","level":"info","appender":"stderr, node, remote"}
+log-logger = {"name":"p2p","level":"info","appender":"node, remote"}
+log-logger = {"name":"rpc","level":"info","appender":"rpc, remote"}
 ```
