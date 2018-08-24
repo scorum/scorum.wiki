@@ -128,7 +128,7 @@ private-key = 5KDpEALUMGCcbX68u8VubX7kssKr1V9VFDtUgeWVqdJx26ddAAx
 
 * Again run `cli_wallet` and vote for your own account to became witness
 ```
-unlocked >>> vote_for_witness ACCOUNTNAME ACCOUNTNAME true true
+unlocked >>> vote_for_witness ACCOUNTNAME WITNESSNAME true true
 # replace ACCOUNTNAME with your account name
 ```
 
