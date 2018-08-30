@@ -5,7 +5,7 @@ Read [this docker installation guide](https://docs.docker.com/install/linux/dock
 
 ### 2. Download docker image
 ```bash
-~$ docker pull scorum/release:0.1.1.d671c68
+~$ docker pull scorum/release:0.2.0.3c2edb7
 ```
 
 ### 3. Run docker image
