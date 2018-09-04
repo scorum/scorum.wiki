@@ -10,7 +10,7 @@ Read [this docker installation guide](https://docs.docker.com/install/linux/dock
 
 ### 3. Run docker image
 ```bash
-~$ docker run -d -t -i --name {local_image_name} -v {path_to_mount_dir}:/var/lib/scorumd -p {peer_port}:{image_peer_port} -p {rpc_port}:{image_peer_port} {docker_hub_image}
+~$ docker run -d -t -i --name {local_image_name} -v {path_to_mount_dir}:/var/lib/scorumd -p {peer_port}:{image_peer_port} -p {rpc_port}:{image_rpc_port} {docker_hub_image}
 ```
 where:
 * `local_image_name` is name of docker image to use on your machine. For example `test_node`. Parameter could be skipped.
