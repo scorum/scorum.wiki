@@ -18,7 +18,7 @@ where:
 * `peer_port` is port number opened on your machine for peers from the network.
 * `image_peer_port` is `p2p-endpoint` port specified in _config.ini_. This port is used inside docker image. Default is `2001`.
 * `rpc_port` is port number opened on your machine for [clients](https://github.com/scorum/scorum/wiki/How-to-run-cli_wallet) from the network.
-* `image_peer_port` is `rpc-endpoint` port specified in _config.ini_. This port is used inside docker image. Default is `8090`.
+* `image_rpc_port` is `rpc-endpoint` port specified in _config.ini_. This port is used inside docker image. Default is `8090`.
 * `docker_hub_image` is name of docker image on [docker hub](https://hub.docker.com): `scorum/release:latest`, `scorum/release:0.1.1.d671c68` or other.
 
 Example of docker run command for **witness** (_low-memory_) node:
