@@ -5,7 +5,7 @@
 ```bash
 mkdir ~/scorumd
 ```
-2. Create config.ini [example](config.ini.example)
+2. Create config.ini [example](https://github.com/scorum/scorum/wiki/config.ini.witness.example)
 ```bash
 # edit ~/scorumd/config.ini with your favorite editor
 ```
