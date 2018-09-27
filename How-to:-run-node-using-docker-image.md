@@ -5,7 +5,7 @@ Read [this docker installation guide](https://docs.docker.com/install/linux/dock
 
 ### 2. Download docker image
 ```bash
-~$ docker pull scorum/release:0.2.0.3c2edb7
+~$ docker pull scorum/release:0.2.1.ddb5b8f
 ```
 
 ### 3. Run docker image
@@ -18,24 +18,24 @@ where:
 * `peer_port` is port number opened on your machine for peers from the network.
 * `image_peer_port` is `p2p-endpoint` port specified in _config.ini_. This port is used inside docker image. Default is `2001`.
 * `rpc_port` is port number opened on your machine for [clients](https://github.com/scorum/scorum/wiki/How-to-run-cli_wallet) from the network.
-* `image_rpc_port` is `rpc-endpoint` port specified in _config.ini_. This port is used inside docker image. Default is `8090`.
-* `docker_hub_image` is name of docker image on [docker hub](https://hub.docker.com): `scorum/release:latest`, `scorum/release:0.1.1.d671c68` or other.
+* `image_rpc_port` is `rpc-endpoint` port specified in _config.ini_. This port is used inside docker image. Default is `8001`.
+* `docker_hub_image` is name of docker image on [docker hub](https://hub.docker.com), example:`scorum/release:0.2.1.ddb5b8f8`.
 
 Example of docker run command for **witness** (_low-memory_) node:
 ```bash
-~$ docker run -d -t -i --name test_node -v /home/user/nodes/mynode:/var/lib/scorumd -p 2001:2001 -p 8001:8090 scorum/release:0.1.1.d671c68
+~$ docker run -d -t -i --name test_node -v /home/user/nodes/mynode:/var/lib/scorumd -p 2001:2001 -p 8001:8001 scorum/release:0.2.1.ddb5b8f
 ```
 
 Example of docker run command for **rpc** (_full-memory_) node:
 ```bash
-~$ docker run -d -t -i --name test_node -e NODE="full" -v /home/user/nodes/mynode:/var/lib/scorumd -p 2001:2001 -p 8001:8090 scorum/release:0.1.1.d671c68
+~$ docker run -d -t -i --name test_node -e NODE="full" -v /home/user/nodes/mynode:/var/lib/scorumd -p 2001:2001 -p 8001:8001 scorum/release:0.2.1.ddb5b8f
 ```
 
 ### 4. Check running node
 Execute `docker ps` command. You should see something like:
 ```
 CONTAINER ID        IMAGE                          COMMAND                  CREATED             STATUS           PORTS                                            NAMES
-887c4e22bc75        scorum/release:0.1.1.d671c68   "/bin/bash /usr/lo..."   6 days ago          Up 6 days        0.0.0.0:2001->2001/tcp, 0.0.0.0:8001->8090/tcp   test_node
+887c4e22bc75        scorum/release:0.2.1.ddb5b8f   "/bin/bash /usr/lo..."   6 days ago          Up 6 days        0.0.0.0:2001->2001/tcp, 0.0.0.0:8001->8001/tcp   test_node
 
 ```
 
