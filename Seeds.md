@@ -17,3 +17,4 @@ seed.scorum.dgazek.tk:2001
 seed.scorum.bcnodez.com:2005
 seed.scorum.bangzi.info:55503
 ```
+
