@@ -16,25 +16,25 @@ private-key = BLOCKSIGNINGKEY
 ```
 4. Run docker container
 ```bash
-docker run -d -t -i -v ~/scorumd/:/var/lib/scorumd scorum/testnet:0.1.1.c40e30b
+docker run -d -t -i -v ~/my_folder/:/var/lib/scorumd scorum/testnet:0.2.2.58c8a5b
 ```
 5. Check log files
 ```bash
-tail -f ~/scorumd/logs/current
+tail -f ~/my_folder/logs/node.log
 ```
 
 ### With precompiled binaries (Ubuntu 16.04)
 1. Download
-[scorumd_0.1.1_c40e30b.tar.gz](https://scblockchain.blob.core.windows.net/testnet/scorumd_0.1.1_c40e30b.tar.gz)
+[scorumd_0.2.2_58c8a5b.tar.gz](https://scblockchain.blob.core.windows.net/testnet/scorumd_0.2.2_58c8a5b.tar.gz)
 2. Extract
 ```bash
-tar -xf scorumd_0.1.1_c40e30b.tar.gz
+tar -xf scorumd_0.2.2_58c8a5b.tar.gz
 ```
 3. Run
 ```bash
 ./scorumd
 ```
-4. Setup your witness, stop `scorumd` process and edit `config.ini` file:
+4. Setup your witness - stop `scorumd` process and edit `config.ini` file:
 ```ini
 # setup witness
 witness-name = "witness_name"
@@ -46,7 +46,7 @@ seed-node = seed2-test.scorum.com:2001
 
 
 # setup rpc endpoint
-rpc-endpoint = 0.0.0.0:8090
+rpc-endpoint = 0.0.0.0:8001
 
 ```
 ### Compiling binaries
@@ -60,10 +60,10 @@ mkdir build && cd build
 cmake \
 -DCMAKE_INSTALL_PREFIX=/usr/local/scorumd-full \
 -DCMAKE_BUILD_TYPE=Release \
--DLOW_MEMORY_NODE=OFF \
--DCLEAR_VOTES=OFF \
--DSKIP_BY_TX_ID=ON \
--DLIVE_TESTNET=testnet \
+-DSCORUM_LOW_MEMORY_NODE=OFF \
+-DSCORUM_CLEAR_VOTES=OFF \
+-DSCORUM_SKIP_BY_TX_ID=OFF \
+-DSCORUM_LIVE_TESTNET=ON \
 ..
 
 make -j$(nproc)
