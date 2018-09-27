@@ -1,4 +1,4 @@
-# Quickstart
+# Node types
 
 ### Get current scorumd
 Use docker to build from Dockerfile or download from scorum dockerhub (for instance scorum/release).
