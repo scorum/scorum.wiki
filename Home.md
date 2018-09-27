@@ -1,4 +1,4 @@
-* [Quickstart](Quickstart)
+* [Node types](Node+types)
 * [Code Style Guidelines](Code+Style+Guidelines)
 * [Architecture](Architecture)
 * [How to](How+to)
