@@ -122,7 +122,7 @@ required-participation = false
 # witness = "account_name_example"
 
 # WIF PRIVATE KEY to be used by one or more witnesses or miners
-# private-key = PUB_SIGNING_KEY_EXAMPLE
+# private-key = WIF_SIGNING_KEY_EXAMPLE
 
 # Console appender definition json: {"appender", "stream"}
 log-appender = {"appender":"stderr","stream":"std_error"}
