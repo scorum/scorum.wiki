@@ -1,6 +1,6 @@
 ```ini
 # Set larger shared-file-size than default
-shared-file-size = 5G
+shared-file-size = 10G
 
 # p2p-endpoint =
 p2p-endpoint = 0.0.0.0:2001
@@ -85,7 +85,7 @@ flush = 100000
 # history-whitelist-ops = transfer_operation transfer_to_vesting_operation withdraw_vesting_operation escrow_transfer_operation escrow_approve_operation escrow_dispute_operation escrow_release_operation author_reward_operation curation_reward_operation fill_vesting_withdraw_operation delegate_vesting_shares_operation return_vesting_delegation_operation comment_benefactor_reward_operation
 
 # Defines a list of operations which will be explicitly ignored.
-history-blacklist-ops = active_sp_holders_reward_operation, producer_reward_operation
+history-blacklist-ops = active_sp_holders_reward_operation active_sp_holders_reward_legacy_operation
 
 # Track account statistics by grouping orders into buckets of equal size measured in seconds specified as a JSON array of numbers
 account-stats-bucket-size = [60,3600,21600,86400,604800,2592000]
@@ -97,7 +97,7 @@ account-stats-history-per-bucket = 100
 account-stats-tracked-accounts = []
 
 # Track blockchain statistics by grouping orders into buckets of equal size measured in seconds specified as a JSON array of numbers
-chain-stats-bucket-size = [1800,3600,86400]
+chain-stats-bucket-size = []
 
 # How far back in time to track history for each bucket size, measured in the number of buckets (default: 100)
 chain-stats-history-per-bucket = 30
