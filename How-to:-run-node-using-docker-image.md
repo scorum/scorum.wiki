@@ -55,7 +55,6 @@ You should see similar log:
 2018-08-13T09:30:00.053486 th_a   main.cpp:172                  operator()           ] Started node on a chain with 0 blocks.
 ```
 
-### 5. Next steps
+### Links:
 * [custom configuration of node](https://github.com/scorum/scorum/wiki/How-to:-edit-configuration-file-of-node)
-* synchronize your node with other nodes in network
-* [update your node to witness node](https://github.com/scorum/scorum/wiki/How-to-run-your-own-witness-node)
+* [setup witness node](https://github.com/scorum/scorum/wiki/How-to-run-your-own-witness-node)
