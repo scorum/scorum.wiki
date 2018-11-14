@@ -399,3 +399,10 @@ Transaction processing flow for any deposit system (**DS**) in particular stock 
 * **DS** takes only Transfers occurred before and within `LastIrreversibleBlockNumber` block
 * **DS** reads the `Memo` field from the Transfer operation object. `Memo` is how deposit matched with the incoming transfers. In a simple case the `Memo` field should contain the exact deposit number. More advance usage - having a table with deposit numbers and unique generated number. `Memo` -> `Unique number` -> `Deposit number`. It allows **DS** to hide the real deposit numbers. 
 * The corresponding deposit is updated with the transfer amount in SCR. If there is no such a deposit the transfer should be stored for later investigation.
+
+This is how the Send To form looks like in the Scorum wallet https://wallet.scorum.com 
+
+<img src="https://github.com/scorum/scorum/wiki/images/web_wallet_transfers.png" alt="Scorum Wallet Transfers" width="309" height="392">
+
+
+
