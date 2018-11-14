@@ -18,10 +18,12 @@ There are few clients to connect to Scorum chains
 * Javascript https://github.com/scorum/scorum-js
 * Golang https://github.com/scorum/scorum-go 
 
-# Methods
+# GO API Methods
 
-### GetAccountScrToScrTransfers(name string, from int32, limit int32)
-
+### GetAccountScrToScrTransfers
+```go
+GetAccountScrToScrTransfers(name string, from int32, limit int32)
+```
 Retrieve account trasnfers history <br/>
 Account operations are numerated from 0 to N where N is the most recent operation. <br/> 
 This method returns operations in the range `[from - limit, from]`, where
@@ -105,7 +107,10 @@ This method returns operations in the range `[from - limit, from]`, where
 </p>
 </details>
 
-### GetChainProperties()
+### GetChainProperties
+```go
+GetChainProperties()
+```
 
 Get blockchain dynamic global properties, e.g. head block number, average block size, node time, head block id, current witness etc. 
 
@@ -159,7 +164,10 @@ Get blockchain dynamic global properties, e.g. head block number, average block 
 </p>
 </details>
 
-### GetBlock(blockNum uint32)
+### GetBlock
+```go
+GetBlock(blockNum uint32)
+```
 
 Get a full signed block by the given block number
 
@@ -228,7 +236,10 @@ Get a full signed block by the given block number
 </p>
 </details>
 
-### BroadcastTransactionSynchronous(tx Transaction)
+### BroadcastTransactionSynchronous
+```go
+BroadcastTransactionSynchronous(tx Transaction)
+```
 
 Broadcast transaction and wait for its repsone.
 
@@ -282,6 +293,90 @@ Broadcast transaction and wait for its repsone.
     "trx_num": 0,
     "expired": false
   }
+}
+```
+
+</p>
+</details>
+
+### GetOperationsInBlock
+```go
+GetOperationsInBlock(blockNum uint32, operationFilter applied_operation_type)
+```
+
+Retrieve operations provided in the given block. <br/>
+Parameter `operationFilter` can take one of the next values: `all, not_virt, virt, market`. <br/>
+For stock purposes use `market` filter.
+
+<details><summary>Request example</summary>
+<p>
+
+
+```json
+{
+  "method": "call",
+  "params": [
+    "blockchain_history_api",
+    "get_ops_in_block",
+    [
+      127,
+      "market"
+    ]
+  ],
+  "id": 1
+}
+```
+
+</p>
+</details>
+
+<details><summary>Response example</summary>
+<p>
+
+
+```json
+{
+  "id": 1,
+  "result": [
+    [
+      126,
+      {
+        "trx_id": "8f4e4dabea6ce0fbfcf4096e105342fbc470a60c",
+        "block": 127,
+        "trx_in_block": 0,
+        "op_in_trx": 0,
+        "timestamp": "2018-03-27T09:36:18",
+        "op": [
+          "transfer",
+               {
+                  "from":"tt-55-5",
+                  "to":"tt-55-5",
+                  "amount":"50.000000000 SCR",
+                  "memo":""
+               }
+        ]
+      }
+    ],
+    [
+      127,
+      {
+        "trx_id": "0000000000000000000000000000000000000000",
+        "block": 127,
+        "trx_in_block": 1,
+        "op_in_trx": 1,
+        "timestamp": "2018-03-27T09:36:21",
+        "op": [
+          "transfer",
+               {
+                  "from":"aaa",
+                  "to":"bbbb",
+                  "amount":"500.000000000 SCR",
+                  "memo":""
+               }
+        ]
+      }
+    ]
+  ]
 }
 ```
 
