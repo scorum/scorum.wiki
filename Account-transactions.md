@@ -18,7 +18,7 @@ There are few clients to connect to Scorum chains
 * Javascript https://github.com/scorum/scorum-js
 * Golang https://github.com/scorum/scorum-go 
 
-# GO API Methods
+# Golang API Methods
 
 ### GetAccountScrToScrTransfers
 ```go
@@ -382,3 +382,20 @@ For stock purposes use `market` filter.
 
 </p>
 </details>
+
+### Last irreversible block
+Response of the `GetChainProperties()` method has a property called **last_irreversible_block_number**. <br/>
+Any transaction in a block created before this number is treated as fixed in the blockchain and cannot be reverted.
+
+# Deposit system
+### Incoming
+Transaction processing flow for any deposit system (**DS**) in particular stock exchange might be implemented as:
+* There is a monitor listening for changes in the given **DS**’s Scorum account. 
+* Periodically, e.g. once in `10` seconds the `GetAccountScrToScrTransfers` method is called, passing `-1` as the `from argument` and `1` as the `limit` argument. The response contains only one (the most recent) operation and its `sequence number`. 
+* The `sequence number` of operation is compared with the `sequence number` retrieved at the previous call of `GetAccountScrToScrTransfers`. If there is any `difference` (`curr - prev > 0`) then some transactions have occurred. 
+* **DS** stores the `sequence number`. It will be needed to prevent going through the whole history again if the monitor was restarted.
+* `GetAccountScrToScrTransfers` is called passing current `sequence number` and the `difference`. A set of newly occured operations is returned in response.
+* **DS** calls `GetChainProperties` to get `LastIrreversibleBlockNumber`. 
+* **DS** takes only Transfers occurred before and within `LastIrreversibleBlockNumber` block
+* **DS** reads the `Memo` field from the Transfer operation object. `Memo` is how deposit matched with the incoming transfers. In a simple case the `Memo` field should contain the exact deposit number. More advance usage - having a table with deposit numbers and unique generated number. `Memo` -> `Unique number` -> `Deposit number`. It allows **DS** to hide the real deposit numbers. 
+* The corresponding deposit is updated with the transfer amount in SCR. If there is no such a deposit the transfer should be stored for later investigation.
