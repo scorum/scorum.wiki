@@ -158,3 +158,75 @@ Get blockchain dynamic global properties, e.g. head block number, average block 
 
 </p>
 </details>
+
+### GetBlock(blockNum uint32)
+
+Get a full signed block by the given block number
+
+<details><summary>Request example</summary>
+<p>
+
+
+```json
+{
+  "method": "call",
+  "params": [
+    "blockchain_history_api",
+    "get_block", [ 56891]
+  ],
+  "id": 1
+}
+```
+
+</p>
+</details>
+
+<details><summary>Response example</summary>
+<p>
+
+
+```json
+{
+  "id": 1,
+  "result": {
+    "previous": "0000de3a5d759541d0184bcc1cb9b76303894b72",
+    "timestamp": "2018-03-29T08:54:51",
+    "witness": "scorumwitness12",
+    "transaction_merkle_root": "0000000000000000000000000000000000000000",
+    "extensions": [
+      
+    ],
+    "witness_signature": "20304890af58022e039f49ba4b2c3ba7bff48bce37b6ad436c184e6a205eb8ef894a93c10837006af864702b021ffbcf6460b99b41fd73d00b698c4bb8281b358b",
+    "transactions": [
+      "977e6fc407e03707d6320a287213614a7269ae26",
+      {
+        "ref_block_num": 3791,
+        "ref_block_prefix": 148137648,
+        "expiration": "2018-04-10T07:21:45",
+        "operations": [
+          [
+            "transfer",
+            {
+              "from": "tt-55-5",
+              "to": "tt-55-5",
+              "amount": "50.000000000 SCR",
+              "memo": ""
+            }
+          ]
+        ],
+        "extensions": [ ],
+        "signatures": [      "2010356874f9b453163110da5fd5d821f885c2d54e5872ade1dbc1d7218ae0d52a62d4879053e9eafb644e9320223a58f65aaa1c5f3c30ead8d27e9631a3043867"
+        ]
+      }
+    ],
+    "block_id": "0000de3b0d0043362d71e8349eefe91d265fff5b",
+    "signing_key": "SCR5t2hgmTcVTn2sb5gmDEa2cCjmcd3frjPdrJFQczw27YstnGzuR",
+    "transaction_ids": [
+      
+    ]
+  }
+}
+```
+
+</p>
+</details>
