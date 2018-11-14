@@ -215,15 +215,72 @@ Get a full signed block by the given block number
           ]
         ],
         "extensions": [ ],
-        "signatures": [      "2010356874f9b453163110da5fd5d821f885c2d54e5872ade1dbc1d7218ae0d52a62d4879053e9eafb644e9320223a58f65aaa1c5f3c30ead8d27e9631a3043867"
-        ]
+        "signatures": ["2010356874f9b453163110da5fd5d821f885c2d54e5872ade1dbc1d7218ae0d52a62d4879053e9eafb644e9320223a58f65aaa1c5f3c30ead8d27e9631a3043867"]
       }
     ],
     "block_id": "0000de3b0d0043362d71e8349eefe91d265fff5b",
     "signing_key": "SCR5t2hgmTcVTn2sb5gmDEa2cCjmcd3frjPdrJFQczw27YstnGzuR",
-    "transaction_ids": [
-      
+    "transaction_ids": [ ]
+  }
+}
+```
+
+</p>
+</details>
+
+### BroadcastTransactionSynchronous(tx Transaction)
+
+Broadcast transaction and wait for its repsone.
+
+<details><summary>Request example</summary>
+<p>
+
+
+```json
+{
+  "method": "call",
+  "params": [
+    "network_broadcast_api",
+    "broadcast_transaction_synchronous",
+    [
+      {
+        "ref_block_num": 57794,
+        "ref_block_prefix": 2616408844,
+        "expiration": "2018-03-29T09:51:06",
+        "operations": [
+          [
+            "transfer",
+            {
+              "from": "kristie",
+              "to": "roselle",
+              "amount": "0.000000100 SCR",
+              "memo": "dep2"
+            }
+          ]
+        ],
+        "signatures": ["201da0649a866f2bce071ab798b74ab0a28cb95ee86f324077a76f0e5e414b70a34fa076cde197f2373c11b175b04c2c23e1a8b4316df3c81faab3560a5684a160"]
+      }
     ]
+  ],
+  "id": 3
+}
+```
+
+</p>
+</details>
+
+<details><summary>Response example</summary>
+<p>
+
+
+```json
+{
+  "id": 3,
+  "result": {
+    "id": "3dcbfbbf9ed9e47dd1c3a040f5487406a3338970",
+    "block_num": 57817,
+    "trx_num": 0,
+    "expired": false
   }
 }
 ```
