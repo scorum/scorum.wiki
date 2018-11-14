@@ -402,7 +402,18 @@ Transaction processing flow for any deposit system (**DS**) in particular stock 
 
 This is how the Send To form looks like in the Scorum wallet https://wallet.scorum.com 
 
+<p align="center">
 <img src="https://github.com/scorum/scorum/wiki/images/web_wallet_transfers.png" alt="Scorum Wallet Transfers" width="309" height="392">
+</p>
 
+* **To** - contains Scorum account Exchange name
+* **Memo** - deposit number. This is how incoming transfer is matched with the deposit
+* **Amount** - amount of SCR to transfer
+
+### Outgoing
+* Transactions are broadcasted by using the `BroadcastTransactionSynchronous` method. Each transaction might contain one or more operations and should be signed with one or more accounts signatures. 
+* Response of the method returns a block number the transaction assigned to.
+* To make sure that the transaction is irreversible then block number should be compared with `LastIrreversibleBlockNumber` returned by `GetChainProperties`.
+* As soon as block become irreversible call `GetOperationsInBlock` and make sure that the given transaction is listed in the block.
 
 
