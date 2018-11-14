@@ -104,3 +104,57 @@ This method returns operations in the range `[from - limit, from]`, where
 
 </p>
 </details>
+
+### GetChainProperties()
+
+Get blockchain dynamic global properties, e.g. head block number, average block size, node time, head block id, current witness etc. 
+
+<details><summary>Request example</summary>
+<p>
+
+
+```json
+{
+  "method": "call",
+  "params": [
+    "chain_api",
+    "get_chain_properties", [ ]
+  ],
+  "id": 1
+}
+```
+
+</p>
+</details>
+
+<details><summary>Response example</summary>
+<p>
+
+
+```json
+{
+  "id": 1,
+  "result": {
+    "id": 0,
+    "average_block_size": 0,
+    "current_reserve_ratio": 1,
+    "max_virtual_bandwidth": "0",
+    "chain_id": "d3c1f19a4947c296446583f988c43fd1a83818fabaf3454a0020198cb361ebd2",
+    "head_block_id": "000fdde644da5123c63ce4d0fd6f7133cf62e6fd",
+    "head_block_number": 1039846,
+    "last_irreversible_block_number": 1039827,
+    "current_aslot": 1043280,
+    "time": "2018-05-02T14:54:00",
+    "current_witness": "scorumwitness25",
+    "median_chain_props": {
+      "account_creation_fee": "0.000000025 SCR",
+      "maximum_block_size": 131072
+    },
+    "majority_version": "0.0.1",
+    "hf_version": "0.0.0"
+  }
+}
+```
+
+</p>
+</details>
