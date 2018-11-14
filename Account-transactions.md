@@ -29,7 +29,9 @@ This method returns operations in the range `[from - limit, from]`, where
 * *limit* - the maximum number of items that can be returned. Range `[1 to 100]`, must be lesser than `from` parameter.
 * Example: for `operations=[0,.., 8,9,10,11,12,.., N]`, `from=10`, `limit=3` result is `[8,9,10]`
 
-**Request**
+<details><summary>Request example</summary>
+<p>
+
 ```json
 {
   "method": "call",
@@ -46,7 +48,12 @@ This method returns operations in the range `[from - limit, from]`, where
 }
 ```
 
-**Response**
+</p>
+</details>
+
+<details><summary>Response example</summary>
+<p>
+
 ```json
 {
   "id": 1,
@@ -95,3 +102,5 @@ This method returns operations in the range `[from - limit, from]`, where
 }
 ```
 
+</p>
+</details>
