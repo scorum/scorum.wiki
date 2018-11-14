@@ -416,4 +416,23 @@ This is how the Send To form looks like in the Scorum wallet https://wallet.scor
 * To make sure that the transaction is irreversible then block number should be compared with `LastIrreversibleBlockNumber` returned by `GetChainProperties`.
 * As soon as block become irreversible call `GetOperationsInBlock` and make sure that the given transaction is listed in the block.
 
+### Deposit example
+https://github.com/scorum/scorum-go/tree/master/examples/deposits 
 
+The example represent a deposits system (**DS**) and consists of two main parts:
+* Incoming transfers monitor
+  * Pull history operations each 10 seconds
+  * Take only operations created in blocks with number <= LastIrreversibleBlockNumber
+  * Increase deposits balances with the transferred amounts
+* Payout
+  * Choose a random deposit
+  * Make a transfer transaction
+  * Update deposits balances with the transferred amounts
+
+<p align="center">
+<img src="https://github.com/scorum/scorum/wiki/images/monitor_transfers_scheme.png" alt="Monitor Transfers Scheme">
+</p>
+
+<p align="center">
+<img src="https://github.com/scorum/scorum/wiki/images/broadcast_transfers_scheme.png" alt="Broadcast Transfers Scheme">
+</p>
