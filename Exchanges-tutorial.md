@@ -6,7 +6,7 @@ Source code  of a Scorum node is available at https://github.com/scorum/scorum
 There are two running chains: main and test exposing rpc via websockets and http
 
 ### TestNet
-https://testnet.scorum.com <br/> wss://testnet.scorum.com
+https://testnet.scorum.work <br/> wss://testnet.scorum.work
 
 ### MainNet
 https://prodnet.scorum.com <br/> wss://prodnet.scorum.com 
