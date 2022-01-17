@@ -6,10 +6,8 @@ p2p-endpoint = 0.0.0.0:2001
 # p2p-max-connections = 
 
 # P2P nodes to connect to on startup (may specify multiple times)
-seed-node = seed1-testnet.scorum.com:2001
-seed-node = seed1-testnet.scorum.com:2002
-seed-node = seed1-testnet.scorum.com:2003
-seed-node = seed1-testnet.scorum.com:2004
+seed-node = seed1-testnet.scorum.work:2001
+seed-node = seed2-testnet.scorum.work:2001
 
 # Pairs of [BLOCK_NUM,BLOCK_ID] that should be enforced as checkpoints.
 # checkpoint = 
