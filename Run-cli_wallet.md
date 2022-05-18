@@ -1,6 +1,3 @@
-
-# Run cli_wallet
-
 ## Using binary
     cli_wallet -s wss://testnet.scorum.work
 
