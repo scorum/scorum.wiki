@@ -5,3 +5,4 @@
 * [Live test net](Live+test+net)
 * [Monitoring](Monitoring)
 * [Seeds](Seeds)
+* [Wallet](Wallet)
