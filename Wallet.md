@@ -1,2 +1,2 @@
 * [Run wallet](Run+cli_wallet)
-* [Generate key](Generate+key)
+* [Generate key](How+to+generate+key)
