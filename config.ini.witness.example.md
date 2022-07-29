@@ -14,8 +14,6 @@ seed-node = seed5.scorum.com:2001
 seed-node = seed6.scorum.com:2001
 seed-node = seed7.scorum.com:2001
 seed-node = seed8.scorum.com:2001
-seed-node = seed.scorum.bcnodez.com:2005
-seed-node = seed.scorum.bangzi.info:55503
 
 # Pairs of [BLOCK_NUM,BLOCK_ID] that should be enforced as checkpoints.
 # checkpoint = 
