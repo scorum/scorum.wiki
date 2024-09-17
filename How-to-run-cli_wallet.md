@@ -6,8 +6,10 @@
         --workdir /var/lib/scorumd \
         --volume `pwd`:/var/lib/scorumd \
         --entrypoint cli_wallet \
-        scorum/testnet:0.5.0.2a920e07 \
+        scorum/testnet:0.7.0.09b854e \
         -s wss://testnet.scorum.work
+
+For mainnet use `scorum/release:0.7.0.09b854e` docker image. And `wss://prodnet.scorum.com` url.
 
 ## Initialization
 1. Use the following command to set your password. 
